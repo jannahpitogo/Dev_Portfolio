@@ -63,5 +63,178 @@
       "Unity",
       "C#"
     ]
+  },
+  {
+    "slug": "appointments-collection-automation",
+    "link": "/tech/appointments-collection-automation",
+    "title": "Appointments Collection",
+    "category": "Automation",
+    "hero": {
+      "image": "images/projects/appointment-automation.webp",
+      "alt": "Automation project preview"
+    },
+    "pageImage": "/images/projects/appointment-scraper-automation.webp",
+    "overview": "This project automatically collects appointment requests sent through Facebook Messenger, extracts the key details from each one, and logs them in a spreadsheet. It replaces manual copy-pasting and keeps all bookings in one organized place.",
+    "technologies": [
+      "Make.com",
+      "Meta Webhook",
+      "Google Sheet"
+    ],
+    "docs": {
+      "repo": "",
+      "sections": [
+        {
+          "title": "Overview",
+          "paragraphs": [
+            "This project automatically collects appointment requests sent through Facebook Messenger, extracts the key details from each one, and logs them in a spreadsheet. It replaces manual copy-pasting and keeps all bookings in one organized place."
+          ]
+        },
+        {
+          "title": "Problem",
+          "paragraphs": [
+            "Appointment requests arrived as Messenger conversations mixed in with every other message. Each booking had to be found, read, and copied by hand into a spreadsheet, which was slow, easy to get wrong, and left bookings scattered across chats."
+          ]
+        },
+        {
+          "title": "Solution",
+          "paragraphs": [
+            "An automation monitors incoming Messenger conversations, identifies messages that contain the appointment form, extracts the details, and adds each one as a new spreadsheet row. Incomplete or unclear entries are flagged for manual review. The workflow runs in five steps:"
+          ],
+          "steps": [
+            "Collect conversations. Connects to Messenger through a Meta webhook and pulls in new incoming messages.",
+            "Filter. Keeps only messages containing the appointment form, by checking for keywords or the form's fixed layout (such as Name:, Date:, Service:). Everything else is ignored.",
+            "Parse. Extracts name, phone number, preferred date and time, and service requested using pattern matching (regex).",
+            "Validate. Checks that required fields are present and correctly formatted, and flags incomplete entries for manual review.",
+            "Save to spreadsheet. Adds each valid appointment as a new row in Google Sheets with a timestamp and a link to the original conversation."
+          ]
+        },
+        {
+          "title": "Key Features",
+          "items": [
+            "Automatic detection of appointment forms in Messenger conversations",
+            "Field extraction for name, contact info, date, time, and service",
+            "Validation with flagging of incomplete entries for manual review",
+            "Timestamp and link back to the original conversation on every row",
+            "Single spreadsheet that keeps all bookings in one place"
+          ]
+        },
+        {
+          "title": "Results",
+          "items": [
+            "Removes manual copy-pasting of appointment requests",
+            "All bookings are logged in one organized spreadsheet",
+            "Incomplete or unclear requests are caught for review instead of being missed",
+            "Every entry can be traced back to its original conversation"
+          ]
+        },
+        {
+          "title": "Built with",
+          "items": [
+            "Make.com for the automation workflow",
+            "Meta Webhook for receiving Messenger messages",
+            "Google Sheets for storing appointments"
+          ]
+        },
+        {
+          "title": "Who's it for",
+          "paragraphs": [
+            "Small businesses and service providers who take appointment bookings through Facebook Messenger and want them tracked in a spreadsheet without manual data entry."
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "slug": "nowebradar",
+    "link": "https://nowebradar.vercel.app/",
+    "title": "NoWebRadar",
+    "category": "Web Development",
+    "hero": {
+      "image": "images/projects/nowebradar.webp",
+      "alt": "NoWebRadar project preview"
+    },
+    "overview": "A web project deployed on Vercel, built to showcase my front-end development skills and problem-solving.",
+    "technologies": [
+      "React",
+      "Vercel"
+    ]
+  },
+  {
+    "slug": "email-text-confirmation-automation",
+    "link": "/tech/email-text-confirmation-automation",
+    "title": "Email and Text Confirmation",
+    "category": "Automation",
+    "hero": {
+      "image": "images/projects/email-text-automation.webp",
+      "alt": "Email and text confirmation automation preview"
+    },
+    "pageImage": "/images/projects/email-text-page.webp",
+    "overview": "This project automatically sends email and text message confirmations to customers as soon as a booking or request comes in. It replaces manual confirmation messages and makes sure every customer receives the same clear, timely confirmation.",
+    "technologies": [
+      "Make.com",
+      "Gmail",
+      "SMS Gateway"
+    ],
+    "docs": {
+      "repo": "",
+      "sections": [
+        {
+          "title": "Overview",
+          "paragraphs": [
+            "This project automatically sends email and text message confirmations to customers as soon as a booking or request comes in. It replaces manual confirmation messages and makes sure every customer receives the same clear, timely confirmation."
+          ]
+        },
+        {
+          "title": "Problem",
+          "paragraphs": [
+            "Confirmations were sent by hand, one customer at a time. This took time away from other work, was easy to forget or delay, and meant customers did not always get a confirmation right away."
+          ]
+        },
+        {
+          "title": "Solution",
+          "paragraphs": [
+            "When a new booking or request is recorded, an automation sends a confirmation by email and text message at the same time. The workflow runs in four steps:"
+          ],
+          "steps": [
+            "Trigger. Starts when a new booking or request is added.",
+            "Prepare. Pulls the customer's name, contact details, and appointment information into a confirmation template.",
+            "Send. Delivers the confirmation by email and by text message.",
+            "Log. Records each sent confirmation so it can be checked later."
+          ]
+        },
+        {
+          "title": "Key Features",
+          "items": [
+            "Automatic confirmations by email and text message",
+            "Personalized messages filled in with the customer's details",
+            "Delivery of both channels from a single booking",
+            "A log of every confirmation sent"
+          ]
+        },
+        {
+          "title": "Results",
+          "items": [
+            "Removes manual confirmation messages",
+            "Customers receive confirmations right away",
+            "Every confirmation is logged for reference"
+          ]
+        },
+        {
+          "title": "Built with",
+          "items": [
+            "Make.com for the automation workflow",
+            "Gmail for email confirmations",
+            "ClickSend for SMS gateway",
+            "Tally for form"
+          ]
+        },
+        {
+          "title": "Who's it for",
+          "paragraphs": [
+            "Small businesses and service providers that take bookings or requests and want customers to receive a confirmation automatically by email and text."
+          ]
+        }
+      ]
+    }
   }
 ]

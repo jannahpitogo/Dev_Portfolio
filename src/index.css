@@ -288,7 +288,7 @@ textarea {
     font-size: 1.2rem;
   }
 
-  .about-img {
+  .about-img-wrap {
     width: 56%;
     max-width: 220px;
   }
@@ -330,19 +330,29 @@ textarea {
 .about {
   width: min(100% - (var(--content-gutter) * 2), var(--content-width));
   margin: 0 auto;
-  min-height: calc(100vh - 120px);
   display: flex;
-  align-items: center;
+  flex-direction: row-reverse;
+  align-items: stretch;
   justify-content: center;
   text-align: center;
   gap: 40px;
   padding: 0 0 40px;
 }
 
-.about-img {
+.about-img-wrap {
+  position: relative;
   width: 23%;
-  height: auto;
-  margin-bottom: 20px;
+  align-self: stretch;
+  margin: 0;
+}
+
+.about-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  object-fit: cover;
 }
 
 .about-content {
@@ -351,12 +361,33 @@ textarea {
   text-align: justify;
 }
 
-.about-text,
 p {
   font-family: var(--font-sans);
   font-size: 0.8rem;
   font-weight: 400;
   margin-bottom: 20px;
+}
+
+.about-heading {
+  width: min(100% - (var(--content-gutter) * 2), var(--content-width));
+  margin: 0 auto;
+  padding-top: 40px;
+  text-align: left;
+}
+
+.about-text {
+  margin-bottom: 20px;
+  color: var(--color-accent);
+  font-family: var(--font-sans);
+  font-size: clamp(2.3rem, 4.5vw, 3.25rem);
+  font-weight: bolder;
+  line-height: 1.05;
+}
+
+@media (max-width: 480px) {
+  .about-text {
+    font-size: 2.15rem;
+  }
 }
 
 .about-content-screen {
@@ -375,9 +406,16 @@ p {
     padding: 40px 20px 60px;
   }
 
-  .about-img {
+  .about-img-wrap {
     width: 50%;
     max-width: 250px;
+    height: auto;
+    align-self: auto;
+  }
+
+  .about-img {
+    position: static;
+    height: auto;
   }
 
   .about-content {
@@ -836,6 +874,21 @@ h2{
   height: 50px;
   align-items: center;
   gap: 10px;
+}
+
+.work-text {
+  margin: 0;
+  color: var(--color-accent);
+  font-family: var(--font-sans);
+  font-size: clamp(2.3rem, 4.5vw, 3.25rem);
+  font-weight: bolder;
+  line-height: 1.05;
+}
+
+@media (max-width: 480px) {
+  .work-text {
+    font-size: 2.15rem;
+  }
 }
 
 .work-header p {
@@ -1466,10 +1519,14 @@ footer a:hover{
 
 .experience-content h3 {
   margin: 0 0 3px;
-  color: #f0f3f4;
+  color: #000000;
   font-family: var(--font-sans);
   font-size: 1.1rem;
   line-height: 1.2;
+}
+
+.dark .experience-content h3 {
+  color: #ffffff;
 }
 
 .experience-company {
@@ -1675,7 +1732,7 @@ footer {
     padding: 16px;
   }
 
-  .about-img {
+  .about-img-wrap {
     width: 56%;
     max-width: 220px;
   }

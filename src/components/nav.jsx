@@ -1,7 +1,7 @@
 import { useState } from "react"
 import { Link } from "@tanstack/react-router"
-import github from "/images/github.png"
-import linkedinIcon from "/images/linkedin.svg"
+// import github from "/images/github.png"
+// import linkedinIcon from "/images/linkedin.svg"
 
 export default function Nav() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
@@ -34,7 +34,7 @@ export default function Nav() {
           <Link to="/" hash="about" onClick={closeMenu}>ABOUT</Link>
           <Link to="/" hash="contact" onClick={closeMenu}>CONTACT</Link>
 
-          <div className="nav-socials">
+          {/* <div className="nav-socials">
             <a
               href="https://github.com/jannahpitogo"
               target="_blank"
@@ -58,7 +58,17 @@ export default function Nav() {
                 className="link-logo"
               />
             </a>
-          </div>
+          </div> */}
+
+          <a
+            href="https://calendly.com/pitogojannah/30min"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="nav-book-btn"
+            onClick={closeMenu}
+          >
+            Book an appointment
+          </a>
         </div>
       </header>
     </nav>

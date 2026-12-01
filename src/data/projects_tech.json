@@ -65,17 +65,20 @@
     ]
   },
   {
-    "slug": "automation-project",
-    "link": "/tech/automation-project",
-    "title": "Automation Project",
+    "slug": "appointments-collection-automation",
+    "link": "/tech/appointments-collection-automation",
+    "title": "Appointments Collection",
     "category": "Automation",
     "hero": {
-      "image": "images/projects/portfoliova.webp",
+      "image": "images/projects/appointment-automation.webp",
       "alt": "Automation project preview"
     },
-    "overview": "Short summary of what this automation does and the problem it solves.",
+    "pageImage": "/images/projects/appointment-scraper-automation.webp",
+    "overview": "This project automatically collects appointment requests sent through Facebook Messenger, extracts the key details from each one, and logs them in a spreadsheet. It replaces manual copy-pasting and keeps all bookings in one organized place.",
     "technologies": [
-      "Node.js"
+      "Make.com",
+      "Meta Webhook",
+      "Google Sheet"
     ],
     "docs": {
       "repo": "",
@@ -83,33 +86,77 @@
         {
           "title": "Overview",
           "paragraphs": [
-            "Describe what the automation does, who it is for, and what it replaces or speeds up."
+            "This project automatically collects appointment requests sent through Facebook Messenger, extracts the key details from each one, and logs them in a spreadsheet. It replaces manual copy-pasting and keeps all bookings in one organized place."
           ]
         },
         {
-          "title": "How It Works",
-          "steps": [
-            "Step one of the workflow (trigger, input, or schedule).",
-            "Step two of the workflow (processing or transformation).",
-            "Step three of the workflow (output, notification, or storage)."
-          ]
-        },
-        {
-          "title": "Setup",
-          "steps": [
-            "Install the required dependencies.",
-            "Add the required environment variables or credentials.",
-            "Run the automation."
-          ],
-          "code": "npm install\nnpm start"
-        },
-        {
-          "title": "Configuration",
+          "title": "Problem",
           "paragraphs": [
-            "List the configuration options, environment variables, or settings a user can change."
+            "Appointment requests arrived as Messenger conversations mixed in with every other message. Each booking had to be found, read, and copied by hand into a spreadsheet, which was slow, easy to get wrong, and left bookings scattered across chats."
+          ]
+        },
+        {
+          "title": "Solution",
+          "paragraphs": [
+            "An automation monitors incoming Messenger conversations, identifies messages that contain the appointment form, extracts the details, and adds each one as a new spreadsheet row. Incomplete or unclear entries are flagged for manual review. The workflow runs in five steps:"
+          ],
+          "steps": [
+            "Collect conversations. Connects to Messenger through a Meta webhook and pulls in new incoming messages.",
+            "Filter. Keeps only messages containing the appointment form, by checking for keywords or the form's fixed layout (such as Name:, Date:, Service:). Everything else is ignored.",
+            "Parse. Extracts name, phone number, preferred date and time, and service requested using pattern matching (regex).",
+            "Validate. Checks that required fields are present and correctly formatted, and flags incomplete entries for manual review.",
+            "Save to spreadsheet. Adds each valid appointment as a new row in Google Sheets with a timestamp and a link to the original conversation."
+          ]
+        },
+        {
+          "title": "Key Features",
+          "items": [
+            "Automatic detection of appointment forms in Messenger conversations",
+            "Field extraction for name, contact info, date, time, and service",
+            "Validation with flagging of incomplete entries for manual review",
+            "Timestamp and link back to the original conversation on every row",
+            "Single spreadsheet that keeps all bookings in one place"
+          ]
+        },
+        {
+          "title": "Results",
+          "items": [
+            "Removes manual copy-pasting of appointment requests",
+            "All bookings are logged in one organized spreadsheet",
+            "Incomplete or unclear requests are caught for review instead of being missed",
+            "Every entry can be traced back to its original conversation"
+          ]
+        },
+        {
+          "title": "Built with",
+          "items": [
+            "Make.com for the automation workflow",
+            "Meta Webhook for receiving Messenger messages",
+            "Google Sheets for storing appointments"
+          ]
+        },
+        {
+          "title": "Who's it for",
+          "paragraphs": [
+            "Small businesses and service providers who take appointment bookings through Facebook Messenger and want them tracked in a spreadsheet without manual data entry."
           ]
         }
       ]
     }
+  },
+  {
+    "slug": "nowebradar",
+    "link": "https://nowebradar.vercel.app/",
+    "title": "NoWebRadar",
+    "category": "Web Development",
+    "hero": {
+      "image": "images/projects/nowebradar.webp",
+      "alt": "NoWebRadar project preview"
+    },
+    "overview": "A web project deployed on Vercel, built to showcase my front-end development skills and problem-solving.",
+    "technologies": [
+      "React",
+      "Vercel"
+    ]
   }
 ]

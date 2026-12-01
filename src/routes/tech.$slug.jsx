@@ -37,28 +37,14 @@ function TechProjectDocs() {
           </div>
 
           <h1 className="project-case-study__title">{project.title}</h1>
-          <p className="project-case-study__lede">{project.overview}</p>
         </header>
 
-        {project.hero?.image ? (
+        {project.pageImage || project.hero?.image ? (
           <div className="project-case-study__gallery">
             <figure className="project-case-study__hero">
-              <img src={project.hero.image} alt={project.hero.alt || project.title} />
+              <img src={project.pageImage || project.hero.image} alt={project.hero?.alt || project.title} />
             </figure>
           </div>
-        ) : null}
-
-        {project.technologies?.length ? (
-          <section className="project-case-study__section">
-            <div className="project-case-study__label">TOOLS</div>
-            <div className="project-case-study__tags">
-              {project.technologies.map((tech) => (
-                <span key={tech} className="project-case-study__tag">
-                  {tech}
-                </span>
-              ))}
-            </div>
-          </section>
         ) : null}
 
         <div className="project-case-study__content">
@@ -76,6 +62,14 @@ function TechProjectDocs() {
                     <li key={step}>{step}</li>
                   ))}
                 </ol>
+              ) : null}
+
+              {section.items?.length ? (
+                <ul className="project-case-study__list">
+                  {section.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
               ) : null}
 
               {section.code ? (

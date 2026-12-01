@@ -158,5 +158,83 @@
       "React",
       "Vercel"
     ]
+  },
+  {
+    "slug": "email-text-confirmation-automation",
+    "link": "/tech/email-text-confirmation-automation",
+    "title": "Email and Text Confirmation",
+    "category": "Automation",
+    "hero": {
+      "image": "images/projects/email-text-automation.webp",
+      "alt": "Email and text confirmation automation preview"
+    },
+    "pageImage": "/images/projects/email-text-page.webp",
+    "overview": "This project automatically sends email and text message confirmations to customers as soon as a booking or request comes in. It replaces manual confirmation messages and makes sure every customer receives the same clear, timely confirmation.",
+    "technologies": [
+      "Make.com",
+      "Gmail",
+      "SMS Gateway"
+    ],
+    "docs": {
+      "repo": "",
+      "sections": [
+        {
+          "title": "Overview",
+          "paragraphs": [
+            "This project automatically sends email and text message confirmations to customers as soon as a booking or request comes in. It replaces manual confirmation messages and makes sure every customer receives the same clear, timely confirmation."
+          ]
+        },
+        {
+          "title": "Problem",
+          "paragraphs": [
+            "Confirmations were sent by hand, one customer at a time. This took time away from other work, was easy to forget or delay, and meant customers did not always get a confirmation right away."
+          ]
+        },
+        {
+          "title": "Solution",
+          "paragraphs": [
+            "When a new booking or request is recorded, an automation sends a confirmation by email and text message at the same time. The workflow runs in four steps:"
+          ],
+          "steps": [
+            "Trigger. Starts when a new booking or request is added.",
+            "Prepare. Pulls the customer's name, contact details, and appointment information into a confirmation template.",
+            "Send. Delivers the confirmation by email and by text message.",
+            "Log. Records each sent confirmation so it can be checked later."
+          ]
+        },
+        {
+          "title": "Key Features",
+          "items": [
+            "Automatic confirmations by email and text message",
+            "Personalized messages filled in with the customer's details",
+            "Delivery of both channels from a single booking",
+            "A log of every confirmation sent"
+          ]
+        },
+        {
+          "title": "Results",
+          "items": [
+            "Removes manual confirmation messages",
+            "Customers receive confirmations right away",
+            "Every confirmation is logged for reference"
+          ]
+        },
+        {
+          "title": "Built with",
+          "items": [
+            "Make.com for the automation workflow",
+            "Gmail for email confirmations",
+            "ClickSend for SMS gateway",
+            "Tally for form"
+          ]
+        },
+        {
+          "title": "Who's it for",
+          "paragraphs": [
+            "Small businesses and service providers that take bookings or requests and want customers to receive a confirmation automatically by email and text."
+          ]
+        }
+      ]
+    }
   }
 ]

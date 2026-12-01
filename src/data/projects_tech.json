@@ -63,5 +63,53 @@
       "Unity",
       "C#"
     ]
+  },
+  {
+    "slug": "automation-project",
+    "link": "/tech/automation-project",
+    "title": "Automation Project",
+    "category": "Automation",
+    "hero": {
+      "image": "images/projects/portfoliova.webp",
+      "alt": "Automation project preview"
+    },
+    "overview": "Short summary of what this automation does and the problem it solves.",
+    "technologies": [
+      "Node.js"
+    ],
+    "docs": {
+      "repo": "",
+      "sections": [
+        {
+          "title": "Overview",
+          "paragraphs": [
+            "Describe what the automation does, who it is for, and what it replaces or speeds up."
+          ]
+        },
+        {
+          "title": "How It Works",
+          "steps": [
+            "Step one of the workflow (trigger, input, or schedule).",
+            "Step two of the workflow (processing or transformation).",
+            "Step three of the workflow (output, notification, or storage)."
+          ]
+        },
+        {
+          "title": "Setup",
+          "steps": [
+            "Install the required dependencies.",
+            "Add the required environment variables or credentials.",
+            "Run the automation."
+          ],
+          "code": "npm install\nnpm start"
+        },
+        {
+          "title": "Configuration",
+          "paragraphs": [
+            "List the configuration options, environment variables, or settings a user can change."
+          ]
+        }
+      ]
+    }
   }
 ]

@@ -136,6 +136,26 @@ export default function Work({ activeCategory }) {
           const image = project.hero?.image || project.background;
           const tools = project.technologies || project.tools || [];
           const projectUrl = project.link || "#";
+          const cardContent = (
+            <>
+              <img src={image} alt={project.hero?.alt || title} className="project-img" />
+              <div className="project-content">
+                <div className="project-content__top">
+                  <h3 className="work-project-title">{title}</h3>
+                  {project.category ? <span className="work-project-meta">{project.category}</span> : null}
+                </div>
+                <p className="work-project-description">{description}</p>
+
+                <div className="techstack-container">
+                  {tools.map((tech) => (
+                    <span className="tech-button" key={tech}>
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </>
+          );
 
           return (
             <motion.div
@@ -143,30 +163,25 @@ export default function Work({ activeCategory }) {
               key={project.slug || `${title}-${index}`}
               variants={projectVariants}
             >
-              <a
-                href={projectUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="project"
-                aria-label={`Visit ${title}`}
-              >
-                <img src={image} alt={project.hero?.alt || title} className="project-img" />
-                <div className="project-content">
-                  <div className="project-content__top">
-                    <h3 className="work-project-title">{title}</h3>
-                    {project.category ? <span className="work-project-meta">{project.category}</span> : null}
-                  </div>
-                  <p className="work-project-description">{description}</p>
-
-                  <div className="techstack-container">
-                    {tools.map((tech) => (
-                      <span className="tech-button" key={tech}>
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </a>
+              {project.docs ? (
+                <Link
+                  to={`/tech/${project.slug}`}
+                  className="project"
+                  aria-label={`View ${title} documentation`}
+                >
+                  {cardContent}
+                </Link>
+              ) : (
+                <a
+                  href={projectUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="project"
+                  aria-label={`Visit ${title}`}
+                >
+                  {cardContent}
+                </a>
+              )}
             </motion.div>
           );
         })}

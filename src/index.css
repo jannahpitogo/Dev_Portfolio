@@ -288,7 +288,7 @@ textarea {
     font-size: 1.2rem;
   }
 
-  .about-img {
+  .about-img-wrap {
     width: 56%;
     max-width: 220px;
   }
@@ -330,19 +330,29 @@ textarea {
 .about {
   width: min(100% - (var(--content-gutter) * 2), var(--content-width));
   margin: 0 auto;
-  min-height: calc(100vh - 120px);
   display: flex;
-  align-items: center;
+  flex-direction: row-reverse;
+  align-items: stretch;
   justify-content: center;
   text-align: center;
   gap: 40px;
   padding: 0 0 40px;
 }
 
-.about-img {
+.about-img-wrap {
+  position: relative;
   width: 23%;
-  height: auto;
-  margin-bottom: 20px;
+  align-self: stretch;
+  margin: 0;
+}
+
+.about-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  object-fit: cover;
 }
 
 .about-content {
@@ -356,6 +366,13 @@ p {
   font-size: 0.8rem;
   font-weight: 400;
   margin-bottom: 20px;
+}
+
+.about-heading {
+  width: min(100% - (var(--content-gutter) * 2), var(--content-width));
+  margin: 0 auto;
+  padding-top: 40px;
+  text-align: left;
 }
 
 .about-text {
@@ -389,9 +406,16 @@ p {
     padding: 40px 20px 60px;
   }
 
-  .about-img {
+  .about-img-wrap {
     width: 50%;
     max-width: 250px;
+    height: auto;
+    align-self: auto;
+  }
+
+  .about-img {
+    position: static;
+    height: auto;
   }
 
   .about-content {
@@ -1708,7 +1732,7 @@ footer {
     padding: 16px;
   }
 
-  .about-img {
+  .about-img-wrap {
     width: 56%;
     max-width: 220px;
   }

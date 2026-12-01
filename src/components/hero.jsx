@@ -55,6 +55,19 @@ export default function Hero({ setActiveCategory, activeCategory }) {
             learning new ways to make things work better.
           </p>
           <Tech></Tech>
+          <div className="hero-cta-row">
+            <a
+              href="https://calendly.com/pitogojannah/30min"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="nav-book-btn"
+            >
+              Book an appointment
+            </a>
+            <Link className="nav-book-btn" to="/" hash="work">
+              Explore services
+            </Link>
+          </div>
         </div>
       ) : (
         <div className="hero-content">
@@ -78,6 +91,19 @@ export default function Hero({ setActiveCategory, activeCategory }) {
             video editing, and digital media. Combining creative and technical skills to produce high-quality output.
           </p>
           <Creative></Creative>
+          <div className="hero-cta-row">
+            <a
+              href="https://calendly.com/pitogojannah/30min"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="nav-book-btn"
+            >
+              Book an appointment
+            </a>
+            <Link className="nav-book-btn" to="/" hash="work">
+              Explore services
+            </Link>
+          </div>
         </div>
       )}
     </section>

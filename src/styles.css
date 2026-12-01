@@ -133,7 +133,15 @@
   transform: scale(1.1);
 }
 
-.nav .nav-book-btn {
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.nav-book-btn {
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -159,7 +167,7 @@
 }
 
 /* Light sheen that sweeps across the button on hover */
-.nav .nav-book-btn::before {
+.nav-book-btn::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -175,7 +183,7 @@
 }
 
 /* Arrow that nudges forward on hover */
-.nav .nav-book-btn::after {
+.nav-book-btn::after {
   content: "\2197";
   display: inline-block;
   font-size: 0.95em;
@@ -183,38 +191,38 @@
   transition: transform 0.25s ease;
 }
 
-.nav .nav-book-btn:hover {
+.nav-book-btn:hover {
   color: #ffffff;
   transform: translateY(-2px);
   background-position: 100% 50%;
   box-shadow: 0 8px 20px rgba(51, 65, 149, 0.4);
 }
 
-.nav .nav-book-btn:hover::before {
+.nav-book-btn:hover::before {
   transform: translateX(100%);
 }
 
-.nav .nav-book-btn:hover::after {
+.nav-book-btn:hover::after {
   transform: translate(2px, -2px);
 }
 
-.nav .nav-book-btn:active {
+.nav-book-btn:active {
   transform: translateY(0) scale(0.97);
 }
 
-.nav .nav-book-btn:focus-visible {
+.nav-book-btn:focus-visible {
   outline: 2px solid #334195;
   outline-offset: 3px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .nav .nav-book-btn,
-  .nav .nav-book-btn::before,
-  .nav .nav-book-btn::after {
+  .nav-book-btn,
+  .nav-book-btn::before,
+  .nav-book-btn::after {
     transition: none;
   }
 
-  .nav .nav-book-btn:hover {
+  .nav-book-btn:hover {
     transform: none;
   }
 }

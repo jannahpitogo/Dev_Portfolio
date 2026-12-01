@@ -412,6 +412,12 @@ p {
   overflow: hidden;
 }
 
+
+/* No bottom padding under the tools track inside the hero */
+.hero #stack {
+  padding-bottom: 20px;
+}
+
 .stack-icon {
   height: 50px;
   width: 50px;

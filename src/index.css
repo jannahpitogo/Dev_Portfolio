@@ -838,6 +838,21 @@ h2{
   gap: 10px;
 }
 
+.work-text {
+  margin: 0;
+  color: var(--color-accent);
+  font-family: var(--font-sans);
+  font-size: clamp(2.3rem, 4.5vw, 3.25rem);
+  font-weight: bolder;
+  line-height: 1.05;
+}
+
+@media (max-width: 480px) {
+  .work-text {
+    font-size: 2.15rem;
+  }
+}
+
 .work-header p {
   font-family: var(--font-sans);
 }

@@ -110,7 +110,7 @@ export default function Work({ activeCategory }) {
           </Link>
         </div>
 
-        <p className="header-description">A selection of web projects & automation projects showcasing my development skills, technical problem-solving, and experience</p>
+        <p className="header-description">A selection of web projects & automation projects showcasing my development skills, technical problem-solving, and experience. <br /> Disclaimer: Not all projects are included as some of them has NDA and cannot be shared</p>
       </div>
 
       <motion.div

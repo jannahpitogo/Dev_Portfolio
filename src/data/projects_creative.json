@@ -26,16 +26,16 @@
     "outcome": "The brand gained a more cohesive and recognizable visual presence, with marketing materials that consistently reflected the clinic’s identity across different platforms.",
     "status": "public",
     "hero": {
-      "image": "images/projects/premieredent_web.webp",
+      "image": "/images/projects/premieredent_web.webp",
       "alt": "Premiere Dent Dental Clinic branding and social media design",
       "description": "A polished digital design system for a dental clinic with a clean, reassuring aesthetic and strong visual clarity."
     },
     "images": [
-      "images/projects/premierecard.png",
-      "images/projects/pddc1.png",
-      "images/projects/pddc2.png",
-      "images/projects/pddc3.png",
-      "images/projects/pddc4.png"
+      "/images/projects/premierecard.webp",
+      "/images/projects/pddc1.webp",
+      "/images/projects/pddc2.webp",
+      "/images/projects/pddc3.webp",
+      "/images/projects/pddc4.webp"
     ],
     "videoLinks": []
   },
@@ -66,16 +66,16 @@
     "outcome": "Established a consistent and organized visual presence for Jesus Reigns Ministries Barcelona through regular promotional content and event materials. The workflow helped the team communicate events clearly, maintain visual consistency, and reach a wider audience through timely social media content and engaging promotional designs.",
     "status": "public",
     "hero": {
-      "image": "images/projects/jrmbcn.png",
+      "image": "/images/projects/jrmbcn.webp",
       "alt": "Jesus Reigns Ministries social media and event design",
       "description": "Event-driven creative work designed to inform, inspire, and connect the ministry's community online."
     },
     "images": [
-      "images/projects/jrm1.png",
-      "images/projects/jrm2.png",
-      "images/projects/jrm3.png",
-      "images/projects/jrm4.png",
-      "images/projects/jrm5.png"
+      "/images/projects/jrm1.webp",
+      "/images/projects/jrm2.webp",
+      "/images/projects/jrm3.webp",
+      "/images/projects/jrm4.webp",
+      "/images/projects/jrm5.webp"
     ],
     "videoLinks": []
   },
@@ -107,16 +107,16 @@
     "outcome": "Successfully delivered the 3D model, product images, and animation within the client’s deadline, meeting the agreed requirements and requested functionality. The final output accurately represented the machine and its key components, and the client was satisfied with the completed work and overall result.",
     "status": "public",
     "hero": {
-      "image": "images/projects/3dbubble.png",
+      "image": "/images/projects/3dbubble.webp",
       "alt": "3D Bubble Cutting Machine concept render",
       "description": "A 3D concept visualization of a bubble cutting machine showcasing the product in motion and form."
     },
     "images": [
-      "images/projects/bc1.png",
-      "images/projects/bc2.png",
-      "images/projects/bc3.png",
-      "images/projects/bc4.png",
-      "images/projects/bc5.png"
+      "/images/projects/bc1.webp",
+      "/images/projects/bc2.webp",
+      "/images/projects/bc3.webp",
+      "/images/projects/bc4.webp",
+      "/images/projects/bc5.webp"
     ],
     "videoLinks": []
   },
@@ -149,16 +149,16 @@
     "source": "https://example.com/diamond-law-center-source",
     "status": "public",
     "hero": {
-      "image": "images/projects/diamondllc.png",
+      "image": "/images/projects/diamondllc.webp",
       "alt": "Diamond Law Center postcard design",
       "description": "A print and marketing asset designed for professional legal branding with a clean, trustworthy presentation."
     },
     "images": [
-      "images/projects/diamond1.png",
-      "images/projects/diamond5.png",
-      "images/projects/diamond2.png",
-      "images/projects/diamond3.png",
-      "images/projects/diamond4.png"
+      "/images/projects/diamond1.webp",
+      "/images/projects/diamond5.webp",
+      "/images/projects/diamond2.webp",
+      "/images/projects/diamond3.webp",
+      "/images/projects/diamond4.webp"
     ],
     "videoLinks": [""]
   }

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion } from "motion/react";
-import githubIcon from "/images/github.png";
+import githubIcon from "/images/github.webp";
 
 export default function Contact() {
   const [status, setStatus] = useState("idle"); // idle | sending | success | error
@@ -62,7 +62,7 @@ export default function Contact() {
           },
         }}
       >
-        <motion.span variants={itemVariants}>
+        <motion.span className="contact-text" variants={itemVariants}>
           GET IN TOUCH
         </motion.span>
 
@@ -92,7 +92,7 @@ export default function Contact() {
             variants={itemVariants}
           >
             <img
-              src="images/email.png"
+              src="/images/email.png"
               alt="Email icon"
               className="link-logo"
             />

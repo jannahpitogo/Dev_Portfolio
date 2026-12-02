@@ -1,8 +1,8 @@
-import cssIcon from "../assets/icons/tech/css.png";
+import cssIcon from "../assets/icons/tech/css.webp";
 import expressIcon from "../assets/icons/tech/express.webp";
-import gitIcon from "../assets/icons/tech/git.png";
-import githubIcon from "../assets/icons/tech/github.png";
-import htmlIcon from "../assets/icons/tech/html.png";
+import gitIcon from "../assets/icons/tech/git.webp";
+import githubIcon from "../assets/icons/tech/github.webp";
+import htmlIcon from "../assets/icons/tech/html.webp";
 import jsIcon from "../assets/icons/tech/js.webp";
 import nodejsIcon from "../assets/icons/tech/nodejs.webp";
 import pythonIcon from "../assets/icons/tech/python.webp";
@@ -13,13 +13,13 @@ import { motion } from "motion/react";
 
 
 import blenderIcon from "../assets/icons/creative/blender.webp";
-import canvaIcon from "../assets/icons/creative/canva.png";
+import canvaIcon from "../assets/icons/creative/canva.webp";
 import capcutIcon from "../assets/icons/creative/capcut.png";
 import davinciIcon from "../assets/icons/creative/davinci.webp";
-import figmaIcon from "../assets/icons/creative/figma.png";
-import lightroomIcon from "../assets/icons/creative/lightroom.png";
-import photoshopIcon from "../assets/icons/creative/photoshop.png";
-import premiereIcon from "../assets/icons/creative/premiere.png";
+import figmaIcon from "../assets/icons/creative/figma.webp";
+import lightroomIcon from "../assets/icons/creative/lightroom.webp";
+import photoshopIcon from "../assets/icons/creative/photoshop.webp";
+import premiereIcon from "../assets/icons/creative/premiere.webp";
 
 const techIcons = [
   { src: htmlIcon, alt: "HTML", label: "HTML5", height: "50", width: "50"},
@@ -60,7 +60,7 @@ export function Tech() {
 
       {[...techIcons, ...techIcons, ...techIcons, ...techIcons].map((project, index) => (
         <div className="tech-icon-container" key={`${project.label}-${index}`}>
-          <img className="stack-icon" src={project.src} alt={project.alt} />
+          <img className="stack-icon" src={project.src} alt={project.alt} decoding="async" />
           <p>{project.label}</p>
         </div>
       ))}
@@ -83,7 +83,7 @@ export function Creative() {
 
       {[...creativeIcons, ...creativeIcons, ...creativeIcons, ...creativeIcons].map((project, index) => (
         <div className="tech-icon-container" key={`${project.label}-${index}`}>
-          <img className="stack-icon" src={project.src} alt={project.alt} ></img>
+          <img className="stack-icon" src={project.src} alt={project.alt} decoding="async" />
           <p>{project.label}</p>
         </div>
       ))}

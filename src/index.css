@@ -10,15 +10,6 @@
 }
 
 @font-face {
-  font-family: "Horizon";
-  font-style: normal;
-  font-weight: 100 800;
-  font-display: swap;
-  src: url("./assets/fonts/Horizon.woff2")
-    format("woff2");
-}
-
-@font-face {
   font-family: "Lora";
   font-style: normal;
   font-weight: 400 700;
@@ -34,15 +25,6 @@
   font-display: swap;
   src: url("./assets/fonts/Lora-Italic-VariableFont_wght.woff2")
     format("woff2");
-}
-
-@font-face {
-  font-family: "Google Sans Flex";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("./assets/fonts/GoogleSansFlex-VariableFont_wght.ttf")
-    format("ttf");
 }
 
 :root {
@@ -406,11 +388,17 @@ p {
     padding: 40px 20px 60px;
   }
 
+  /* Photo first, then text (the desktop row-reverse layout would put text first here) */
+  .about {
+    flex-direction: column;
+  }
+
   .about-img-wrap {
     width: 50%;
     max-width: 250px;
     height: auto;
     align-self: auto;
+    margin: 0 auto;
   }
 
   .about-img {
@@ -620,6 +608,45 @@ p {
   border-radius: 16px;
   background: var(--color-muted);
   border: 1px solid var(--color-border);
+}
+
+.video-facade {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  background: #000;
+}
+
+.video-facade img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.video-facade__play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.65);
+  color: #fff;
+  font-size: 1.5rem;
+  transition: scale 0.2s ease;
+}
+
+.video-facade:hover .video-facade__play,
+.video-facade:focus-visible .video-facade__play {
+  scale: 1.1;
 }
 
 .creative-short__media iframe {
@@ -1307,11 +1334,28 @@ h2{
   width: 50%;
 }
 
+.contact-text {
+  display: block;
+  margin: 0;
+  color: var(--color-accent);
+  font-family: var(--font-sans);
+  font-size: clamp(2.3rem, 4.5vw, 3.25rem);
+  font-weight: bolder;
+  line-height: 1.05;
+}
+
+@media (max-width: 480px) {
+  .contact-text {
+    font-size: 2.15rem;
+  }
+}
+
 @media (max-width: 768px) {
   .contact {
-    padding: 60px 24px;
+    padding: 60px 0;
     gap: 30px;
     flex-direction: column;
+    align-items: center;
   }
 
   .contact-header {
@@ -1319,9 +1363,11 @@ h2{
     font-size: clamp(2.5rem, 12vw, 4rem);
   }
 
-  .contact-form {
+  .contact .contact-form {
     width: 100%;
-    padding: 12px 6px;
+    max-width: 100%;
+    margin: 0;
+    padding: 24px 20px;
   }
 }
 
@@ -1368,7 +1414,7 @@ h2{
 .contact-button {
   width: 100%;
   background-color: #ffffff;
-  color: var(--color-card);
+  color: #334195;
   border: 1px solid rgba(31, 42, 107, 0.1);
   padding: 9px 20px;
   border-radius: 12px;
@@ -1874,7 +1920,7 @@ footer {
   }
 
   .contact {
-    width: calc(100% - 32px);
+    width: 100%;
     padding: 60px 0;
     gap: 30px;
     flex-direction: column;
@@ -1970,4 +2016,18 @@ footer {
 
 .theme-toggle:hover {
   transform: scale(1.08);
+}
+
+/* Mobile: center section titles */
+@media (max-width: 768px) {
+  .about-heading,
+  .experiences-heading,
+  .contact-header {
+    text-align: center;
+  }
+
+  .experiences-heading {
+    margin-left: auto;
+    margin-right: auto;
+  }
 }

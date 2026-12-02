@@ -191,6 +191,13 @@
   transition: transform 0.25s ease;
 }
 
+/* .nav a would otherwise turn the nav button's text the accent color */
+.nav .nav-book-btn,
+.nav .nav-book-btn:hover,
+.nav .nav-book-btn:visited {
+  color: #ffffff;
+}
+
 .nav-book-btn:hover {
   color: #ffffff;
   transform: translateY(-2px);

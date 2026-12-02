@@ -54,6 +54,19 @@ export default function Hero({ setActiveCategory, activeCategory }) {
             I am passionate about making web applications, automating tasks, and 
             learning new ways to make things work better.
           </p>
+          <div className="hero-cta-row">
+            <a
+              href="https://calendly.com/pitogojannah/discoverycall"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="nav-book-btn"
+            >
+              Book an appointment
+            </a>
+            <Link className="nav-book-btn" to="/" hash="work">
+              Explore services
+            </Link>
+          </div>
           <Tech></Tech>
         </div>
       ) : (
@@ -77,6 +90,19 @@ export default function Hero({ setActiveCategory, activeCategory }) {
             Hi, I'm Jannah! Multimedia Artist specializing in graphic design, 3D modeling, simple 3D animation,
             video editing, and digital media. Combining creative and technical skills to produce high-quality output.
           </p>
+          <div className="hero-cta-row">
+            <a
+              href="https://calendly.com/pitogojannah/discoverycall"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="nav-book-btn"
+            >
+              Book an appointment
+            </a>
+            <Link className="nav-book-btn" to="/" hash="work">
+              Explore services
+            </Link>
+          </div>
           <Creative></Creative>
         </div>
       )}

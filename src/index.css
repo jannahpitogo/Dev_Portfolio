@@ -450,6 +450,18 @@ p {
   overflow: hidden;
 }
 
+
+/* No bottom padding under the tools track inside the hero */
+.hero #stack {
+  padding-bottom: 20px;
+}
+
+/* Space above and below the scrolling icon track inside the hero */
+.hero .hero-cta-row + #stack {
+  margin-top: 64px;
+  margin-bottom: 24px;
+}
+
 .stack-icon {
   height: 50px;
   width: 50px;

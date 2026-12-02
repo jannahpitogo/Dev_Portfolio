@@ -61,7 +61,7 @@ export default function Nav() {
           </div> */}
 
           <a
-            href="https://calendly.com/pitogojannah/30min"
+            href="https://calendly.com/pitogojannah/discoverycall"
             target="_blank"
             rel="noopener noreferrer"
             className="nav-book-btn"

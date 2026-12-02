@@ -388,11 +388,17 @@ p {
     padding: 40px 20px 60px;
   }
 
+  /* Photo first, then text (the desktop row-reverse layout would put text first here) */
+  .about {
+    flex-direction: column;
+  }
+
   .about-img-wrap {
     width: 50%;
     max-width: 250px;
     height: auto;
     align-self: auto;
+    margin: 0 auto;
   }
 
   .about-img {
@@ -1330,9 +1336,10 @@ h2{
 
 @media (max-width: 768px) {
   .contact {
-    padding: 60px 24px;
+    padding: 60px 0;
     gap: 30px;
     flex-direction: column;
+    align-items: center;
   }
 
   .contact-header {
@@ -1340,9 +1347,11 @@ h2{
     font-size: clamp(2.5rem, 12vw, 4rem);
   }
 
-  .contact-form {
+  .contact .contact-form {
     width: 100%;
-    padding: 12px 6px;
+    max-width: 100%;
+    margin: 0;
+    padding: 24px 20px;
   }
 }
 
@@ -1389,7 +1398,7 @@ h2{
 .contact-button {
   width: 100%;
   background-color: #ffffff;
-  color: var(--color-card);
+  color: #334195;
   border: 1px solid rgba(31, 42, 107, 0.1);
   padding: 9px 20px;
   border-radius: 12px;
@@ -1895,7 +1904,7 @@ footer {
   }
 
   .contact {
-    width: calc(100% - 32px);
+    width: 100%;
     padding: 60px 0;
     gap: 30px;
     flex-direction: column;
@@ -1991,4 +2000,18 @@ footer {
 
 .theme-toggle:hover {
   transform: scale(1.08);
+}
+
+/* Mobile: center section titles */
+@media (max-width: 768px) {
+  .about-heading,
+  .experiences-heading,
+  .contact-header {
+    text-align: center;
+  }
+
+  .experiences-heading {
+    margin-left: auto;
+    margin-right: auto;
+  }
 }

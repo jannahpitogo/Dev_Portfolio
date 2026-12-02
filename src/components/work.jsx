@@ -67,7 +67,7 @@ export default function Work({ activeCategory }) {
                   <div className="creative-card__index">{String(index + 1).padStart(2, "0")}</div>
 
                   <div className="creative-card__media">
-                    <img src={firstImage} alt={project.title} className="creative-card__image" />
+                    <img src={firstImage} alt={project.title} className="creative-card__image" loading="lazy" decoding="async" />
                     {project.videoLinks?.length ? (
                       <span className="creative-card__play" aria-hidden="true">
                         ▶
@@ -138,7 +138,7 @@ export default function Work({ activeCategory }) {
           const projectUrl = project.link || "#";
           const cardContent = (
             <>
-              <img src={image} alt={project.hero?.alt || title} className="project-img" />
+              <img src={image} alt={project.hero?.alt || title} className="project-img" loading="lazy" decoding="async" />
               <div className="project-content">
                 <div className="project-content__top">
                   <h3 className="work-project-title">{title}</h3>

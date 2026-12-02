@@ -1,6 +1,6 @@
 import { useState } from "react"
 import { Link } from "@tanstack/react-router"
-// import github from "/images/github.png"
+// import github from "/images/github.webp"
 // import linkedinIcon from "/images/linkedin.svg"
 
 export default function Nav() {

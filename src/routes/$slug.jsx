@@ -52,7 +52,7 @@ function projectPage() {
             <div className="project-case-study__mini-gallery">
               {project.images.slice(0, 5).map((image, index) => (
                 <figure key={`${image}-${index}`} className="project-case-study__mini-item">
-                  <img src={image} alt={`${project.title} detail ${index + 1}`} />
+                  <img src={image} alt={`${project.title} detail ${index + 1}`} loading="lazy" decoding="async" />
                 </figure>
               ))}
             </div>

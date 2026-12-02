@@ -10,12 +10,18 @@ export const Route = createRootRoute({
 
 function RootComponent() {
   return (
-    <div style={{
-      backgroundImage: "var(--bg-gradient)",
-      backgroundAttachment: "fixed",
-      minHeight: "100vh",
-      position: "relative",
-    }}>
+    <div style={{ minHeight: "100vh", position: "relative" }}>
+      {/* Fixed layer instead of background-attachment: fixed, which forces a full repaint on every scroll frame */}
+      <div
+        aria-hidden="true"
+        style={{
+          position: "fixed",
+          inset: 0,
+          zIndex: 0,
+          backgroundImage: "var(--bg-gradient)",
+          pointerEvents: "none",
+        }}
+      />
       <div style={{ position: "relative", zIndex: 1 }}>
         <Nav/>
         <Outlet />

@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 const creativeShorts = [
   {
     title: "Jumpers Jump Podcast Content Recycling",
@@ -62,6 +64,40 @@ function getYouTubeVideoId(videoUrl) {
   }
 }
 
+// Shows a thumbnail until clicked. Each YouTube iframe pulls ~1 MB of player JS,
+// so embedding 8 of them up front made the creative view very heavy.
+function LazyYouTube({ videoId, title }) {
+  const [active, setActive] = useState(false);
+
+  if (active) {
+    return (
+      <iframe
+        src={`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1`}
+        title={title}
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowFullScreen
+      />
+    );
+  }
+
+  return (
+    <button
+      type="button"
+      className="video-facade"
+      onClick={() => setActive(true)}
+      aria-label={`Play video: ${title}`}
+    >
+      <img
+        src={`https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`}
+        alt=""
+        loading="lazy"
+        decoding="async"
+      />
+      <span className="video-facade__play" aria-hidden="true">▶</span>
+    </button>
+  );
+}
+
 function CreativeVideoCollection({ videos: videoList, title, mediaClass }) {
   const videos = videoList
     .map((video) => ({ ...video, videoId: getYouTubeVideoId(video.url) }))
@@ -85,13 +121,7 @@ function CreativeVideoCollection({ videos: videoList, title, mediaClass }) {
           <article className="creative-card" key={`${video.url}-${index}`}>
             <div className="creative-card__index">{String(index + 1).padStart(2, "0")}</div>
             <div className={mediaClass}>
-              <iframe
-                src={`https://www.youtube-nocookie.com/embed/${video.videoId}`}
-                title={video.title}
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowFullScreen
-                loading="lazy"
-              />
+              <LazyYouTube videoId={video.videoId} title={video.title} />
             </div>
             <div className="creative-card__footer">
               <h4 className="creative-card__title">{video.title}</h4>

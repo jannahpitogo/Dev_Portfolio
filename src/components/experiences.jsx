@@ -24,7 +24,7 @@ const workExperienceTech = [
         description: "Managed and updated real estate website content, edited and optimized property floor plans, and provided administrative support, preparing over 1,400 floor plans for online publication.",
         tools: ["Adobe Photoshop", "Wordpress", "Microsoft Excel"],
         year: "2022",
-        image: "/images/techVA.jpg",
+        image: "/images/techVA.webp",
     },
     
 ];
@@ -69,7 +69,7 @@ const workExperienceCreative = [
         description: "Managed and updated real estate website content, edited and optimized property floor plans, and provided administrative support, preparing over 1,400 floor plans for online publication.",
         tools: ["Adobe Photoshop", "Wordpress", "Microsoft Excel"],
         year: "2022",
-        image: "/images/techVA.jpg",
+        image: "/images/techVA.webp",
     },
 ];
 

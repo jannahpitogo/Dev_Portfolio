@@ -62,7 +62,7 @@ export default function Contact() {
           },
         }}
       >
-        <motion.span variants={itemVariants}>
+        <motion.span className="contact-text" variants={itemVariants}>
           GET IN TOUCH
         </motion.span>
 

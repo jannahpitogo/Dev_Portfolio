@@ -63,7 +63,7 @@ export default function Hero({ setActiveCategory, activeCategory }) {
             >
               Book an appointment
             </a>
-            <Link className="nav-book-btn" to="/" hash="work">
+            <Link className="nav-book-btn" to="/services">
               Explore services
             </Link>
           </div>
@@ -99,7 +99,7 @@ export default function Hero({ setActiveCategory, activeCategory }) {
             >
               Book an appointment
             </a>
-            <Link className="nav-book-btn" to="/" hash="work">
+            <Link className="nav-book-btn" to="/services">
               Explore services
             </Link>
           </div>

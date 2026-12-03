@@ -19,6 +19,7 @@ export default function Home() {
 
   useEffect(() => {
     setActiveCategory(search.category ?? "dev");
+    sessionStorage.setItem("portfolio-category", search.category ?? "dev");
   }, [search.category]);
 
   useEffect(() => {

@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { Link } from "@tanstack/react-router"
+import { Link, useRouterState } from "@tanstack/react-router"
 // import github from "/images/github.webp"
 // import linkedinIcon from "/images/linkedin.svg"
 
@@ -8,11 +8,23 @@ export default function Nav() {
 
   const closeMenu = () => setIsMenuOpen(false)
 
+  // Keep the visitor in the category they are browsing (dev or creative)
+  const location = useRouterState({ select: (state) => state.location })
+  const { pathname } = location
+  let category = location.search?.category
+  if (!category) {
+    if (pathname.startsWith("/tech/")) category = "dev"
+    else if (pathname !== "/" && pathname !== "/services") category = "creative"
+    else category = sessionStorage.getItem("portfolio-category")
+  }
+  category = category === "creative" ? "creative" : "dev"
+  const homeSearch = { category }
+
   return (
     <nav className={`nav ${isMenuOpen ? "nav--open" : ""}`}>
       <header className="nav-header">
         <div className="logo">
-          <Link to="/" onClick={closeMenu}>jannahpitogo</Link>
+          <Link to="/" search={homeSearch} onClick={closeMenu}>jannahpitogo</Link>
         </div>
 
         <button
@@ -28,12 +40,12 @@ export default function Nav() {
         </button>
 
         <div className={`nav-links ${isMenuOpen ? "nav-links--open" : ""}`}>
-          <Link to="/" onClick={closeMenu}>HOME</Link>
-          <Link to="/" hash="work" onClick={closeMenu}>WORK</Link>
-          <Link to="/" hash="experiences" onClick={closeMenu}>EXPERIENCES</Link>
+          <Link to="/" search={homeSearch} onClick={closeMenu}>HOME</Link>
+          <Link to="/" search={homeSearch} hash="work" onClick={closeMenu}>WORK</Link>
+          <Link to="/" search={homeSearch} hash="experiences" onClick={closeMenu}>EXPERIENCES</Link>
           <Link to="/services" onClick={closeMenu}>SERVICES</Link>
-          <Link to="/" hash="about" onClick={closeMenu}>ABOUT</Link>
-          <Link to="/" hash="contact" onClick={closeMenu}>CONTACT</Link>
+          <Link to="/" search={homeSearch} hash="about" onClick={closeMenu}>ABOUT</Link>
+          <Link to="/" search={homeSearch} hash="contact" onClick={closeMenu}>CONTACT</Link>
 
           {/* <div className="nav-socials">
             <a

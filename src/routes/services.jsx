@@ -2,6 +2,41 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 
+// Local logos already used elsewhere on the site
+import framerLogo from "../assets/icons/creative/framer.webp";
+import canvaLogo from "../assets/icons/creative/canva.webp";
+import figmaLogo from "../assets/icons/creative/figma.webp";
+import photoshopLogo from "../assets/icons/creative/photoshop.webp";
+import lightroomLogo from "../assets/icons/creative/lightroom.webp";
+import premiereLogo from "../assets/icons/creative/premiere.webp";
+import davinciLogo from "../assets/icons/creative/davinci.webp";
+import capcutLogo from "../assets/icons/creative/capcut.png";
+import blenderLogo from "../assets/icons/creative/blender.webp";
+import githubLogo from "../assets/icons/tech/github.webp";
+import jsLogo from "../assets/icons/tech/js.webp";
+import pythonLogo from "../assets/icons/tech/python.webp";
+
+// Official brand logos (Simple Icons)
+import wordpressLogo from "../assets/icons/tools/wordpress.svg";
+import wixLogo from "../assets/icons/tools/wix.svg";
+import woocommerceLogo from "../assets/icons/tools/woocommerce.svg";
+import shopifyLogo from "../assets/icons/tools/shopify.svg";
+import webflowLogo from "../assets/icons/tools/webflow.svg";
+import squarespaceLogo from "../assets/icons/tools/squarespace.svg";
+import godaddyLogo from "../assets/icons/tools/godaddy.svg";
+import cloudflareLogo from "../assets/icons/tools/cloudflare.svg";
+import vercelLogo from "../assets/icons/tools/vercel.svg";
+import namecheapLogo from "../assets/icons/tools/namecheap.svg";
+import netlifyLogo from "../assets/icons/tools/netlify.svg";
+import gmailLogo from "../assets/icons/tools/gmail.svg";
+import googleSheetsLogo from "../assets/icons/tools/googlesheets.svg";
+import googleDocsLogo from "../assets/icons/tools/googledocs.svg";
+import googleCalendarLogo from "../assets/icons/tools/googlecalendar.svg";
+import calendlyLogo from "../assets/icons/tools/calendly.svg";
+import makeLogo from "../assets/icons/tools/make.svg";
+import zapierLogo from "../assets/icons/tools/zapier.svg";
+import n8nLogo from "../assets/icons/tools/n8n.svg";
+
 export const Route = createFileRoute("/services")({
   component: Services,
 });
@@ -20,12 +55,12 @@ const iconProps = {
   "aria-hidden": true,
 };
 
-const chip = (abbr, name, color) => ({ abbr, name, color });
+const chip = (logo, name) => ({ logo, name });
 
 const services = [
   {
     id: "website",
-    title: "Website creation & management",
+    title: "Website Creation & Management",
     category: "dev",
     description:
       "Whether you need a simple online presence or a fully custom site, I build it on the platform that fits your goals and budget. You can choose a ready-made platform like WordPress or Wix, or go fully custom-coded with its own admin panel, hosted on your own domain. Every package comes with the technical setup done for you, so your site launches ready to be found.",
@@ -57,24 +92,24 @@ const services = [
       {
         label: "Platforms you can choose",
         chips: [
-          chip("W", "WordPress", "#21759b"),
-          chip("Wix", "Wix", "#0c6efc"),
-          chip("Woo", "WooCommerce", "#7f54b3"),
-          chip("S", "Shopify", "#5e8e3e"),
-          chip("Wf", "Webflow", "#146ef5"),
-          chip("Sq", "Squarespace", "#111111"),
-          chip("Fr", "Framer", "#0055ff"),
+          chip(wordpressLogo, "WordPress"),
+          chip(wixLogo, "Wix"),
+          chip(woocommerceLogo, "WooCommerce"),
+          chip(shopifyLogo, "Shopify"),
+          chip(webflowLogo, "Webflow"),
+          chip(squarespaceLogo, "Squarespace"),
+          chip(framerLogo, "Framer"),
         ],
       },
       {
         label: "Domains, hosting & deployment",
         chips: [
-          chip("Go", "GoDaddy", "#00838c"),
-          chip("CF", "Cloudflare", "#d35f0f"),
-          chip("\u25B2", "Vercel", "#000000"),
-          chip("GH", "GitHub Pages", "#24292f"),
-          chip("NC", "Namecheap", "#d4351c"),
-          chip("Ne", "Netlify", "#00897b"),
+          chip(godaddyLogo, "GoDaddy"),
+          chip(cloudflareLogo, "Cloudflare"),
+          chip(vercelLogo, "Vercel"),
+          chip(githubLogo, "GitHub Pages"),
+          chip(namecheapLogo, "Namecheap"),
+          chip(netlifyLogo, "Netlify"),
         ],
       },
     ],
@@ -118,11 +153,11 @@ const services = [
       {
         label: "Tools I work with",
         chips: [
-          chip("M", "Gmail", "#d93025"),
-          chip("GS", "Google Sheets", "#188038"),
-          chip("GD", "Google Docs", "#1a73e8"),
-          chip("GC", "Google Calendar", "#1967d2"),
-          chip("Ca", "Calendly", "#006bff"),
+          chip(gmailLogo, "Gmail"),
+          chip(googleSheetsLogo, "Google Sheets"),
+          chip(googleDocsLogo, "Google Docs"),
+          chip(googleCalendarLogo, "Google Calendar"),
+          chip(calendlyLogo, "Calendly"),
         ],
       },
     ],
@@ -165,14 +200,14 @@ const services = [
       {
         label: "Tools I use",
         chips: [
-          chip("Ca", "Canva", "#00c4cc"),
-          chip("Fi", "Figma", "#a259ff"),
-          chip("Ps", "Photoshop", "#001e36"),
-          chip("Lr", "Lightroom", "#001e36"),
-          chip("Pr", "Premiere Pro", "#00005b"),
-          chip("Dv", "DaVinci Resolve", "#233a51"),
-          chip("CC", "CapCut", "#000000"),
-          chip("Bl", "Blender", "#e87d0d"),
+          chip(canvaLogo, "Canva"),
+          chip(figmaLogo, "Figma"),
+          chip(photoshopLogo, "Photoshop"),
+          chip(lightroomLogo, "Lightroom"),
+          chip(premiereLogo, "Premiere Pro"),
+          chip(davinciLogo, "DaVinci Resolve"),
+          chip(capcutLogo, "CapCut"),
+          chip(blenderLogo, "Blender"),
         ],
       },
     ],
@@ -218,13 +253,13 @@ const services = [
       {
         label: "Tools I work with",
         chips: [
-          chip("Mk", "Make.com", "#6d00cc"),
-          chip("Za", "Zapier", "#ff4f00"),
-          chip("n8n", "n8n", "#ea4b71"),
-          chip("GS", "Google Sheets", "#188038"),
-          chip("M", "Gmail", "#d93025"),
-          chip("JS", "JavaScript", "#b8a100"),
-          chip("Py", "Python", "#3776ab"),
+          chip(makeLogo, "Make.com"),
+          chip(zapierLogo, "Zapier"),
+          chip(n8nLogo, "n8n"),
+          chip(googleSheetsLogo, "Google Sheets"),
+          chip(gmailLogo, "Gmail"),
+          chip(jsLogo, "JavaScript"),
+          chip(pythonLogo, "Python"),
         ],
       },
     ],
@@ -355,8 +390,8 @@ function Services() {
                   <ul className="service-chip-list">
                     {group.chips.map((c) => (
                       <li key={c.name} className="service-chip">
-                        <span className="service-chip__badge" style={{ background: c.color }} aria-hidden="true">
-                          {c.abbr}
+                        <span className="service-chip__badge" aria-hidden="true">
+                          <img src={c.logo} alt="" loading="lazy" decoding="async" />
                         </span>
                         {c.name}
                       </li>
@@ -366,15 +401,6 @@ function Services() {
               ))}
               <p className="service-card__note">{service.note}</p>
             </div>
-
-            <Link
-              className="service-card__link"
-              to="/"
-              search={{ category: service.category }}
-              hash="work"
-            >
-              Learn more
-            </Link>
           </motion.article>
         ))}
       </motion.div>

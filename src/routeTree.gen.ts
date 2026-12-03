@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as SlugRouteImport } from './routes/$slug'
+import { Route as ServicesRouteImport } from './routes/services'
 import { Route as TechSlugRouteImport } from './routes/tech.$slug'
 
 const IndexRoute = IndexRouteImport.update({
@@ -23,6 +24,11 @@ const SlugRoute = SlugRouteImport.update({
   path: '/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ServicesRoute = ServicesRouteImport.update({
+  id: '/services',
+  path: '/services',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TechSlugRoute = TechSlugRouteImport.update({
   id: '/tech/$slug',
   path: '/tech/$slug',
@@ -32,30 +38,34 @@ const TechSlugRoute = TechSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/$slug': typeof SlugRoute
+  '/services': typeof ServicesRoute
   '/tech/$slug': typeof TechSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/$slug': typeof SlugRoute
+  '/services': typeof ServicesRoute
   '/tech/$slug': typeof TechSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/$slug': typeof SlugRoute
+  '/services': typeof ServicesRoute
   '/tech/$slug': typeof TechSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/$slug' | '/tech/$slug'
+  fullPaths: '/' | '/$slug' | '/services' | '/tech/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/$slug' | '/tech/$slug'
-  id: '__root__' | '/' | '/$slug' | '/tech/$slug'
+  to: '/' | '/$slug' | '/services' | '/tech/$slug'
+  id: '__root__' | '/' | '/$slug' | '/services' | '/tech/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   SlugRoute: typeof SlugRoute
+  ServicesRoute: typeof ServicesRoute
   TechSlugRoute: typeof TechSlugRoute
 }
 
@@ -75,6 +85,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/services': {
+      id: '/services'
+      path: '/services'
+      fullPath: '/services'
+      preLoaderRoute: typeof ServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/tech/$slug': {
       id: '/tech/$slug'
       path: '/tech/$slug'
@@ -88,6 +105,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   SlugRoute: SlugRoute,
+  ServicesRoute: ServicesRoute,
   TechSlugRoute: TechSlugRoute,
 }
 export const routeTree = rootRouteImport

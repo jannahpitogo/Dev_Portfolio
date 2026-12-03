@@ -337,3 +337,323 @@
     height: 28px;
   }
 }
+/* ---------- Services page ---------- */
+.services {
+  width: min(100% - (var(--content-gutter) * 2), var(--content-width));
+  margin: 0 auto;
+  padding: 72px 0 64px;
+  font-family: var(--font-sans);
+  color: var(--color-text);
+}
+
+.services-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 18px;
+  margin-bottom: 48px;
+}
+
+.services-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--color-accent);
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: 0.02em;
+}
+
+.services-title {
+  margin: 0;
+  max-width: 760px;
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.services-intro {
+  margin: 0;
+  max-width: 560px;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--color-text);
+  opacity: 0.85;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.service-card {
+  display: flex;
+  flex-direction: column;
+  padding: 32px;
+  border-radius: 20px;
+  background: var(--card-background);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 10px 30px rgba(51, 65, 149, 0.06);
+  backdrop-filter: blur(6px);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(51, 65, 149, 0.16);
+}
+
+.dark .service-card {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: none;
+}
+
+.dark .service-card:hover {
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+}
+
+.service-card__head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.service-card__icon {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #334195 0%, #4a5fc1 100%);
+  color: #ffffff;
+}
+
+.service-card__title {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.service-card__description {
+  max-width: 680px;
+  margin: 0 0 24px;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  opacity: 0.85;
+}
+
+.service-card__columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 48px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid rgba(51, 65, 149, 0.12);
+}
+
+.dark .service-card__columns {
+  border-bottom-color: rgba(255, 255, 255, 0.12);
+}
+
+.service-card__label {
+  margin: 0 0 12px;
+  color: var(--color-accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.service-card__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+  font-size: 0.86rem;
+}
+
+.service-card__list strong {
+  font-weight: 700;
+}
+
+.service-card__chips {
+  display: grid;
+  gap: 18px;
+  padding-top: 24px;
+  margin-bottom: 24px;
+}
+
+.service-card__chip-group .service-card__label {
+  margin-bottom: 10px;
+}
+
+.service-chip-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.service-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px 5px 5px;
+  border-radius: 10px;
+  border: 1px solid rgba(51, 65, 149, 0.12);
+  background: rgba(255, 255, 255, 0.7);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.dark .service-chip {
+  border-color: rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.service-chip__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 4px;
+  border-radius: 7px;
+  color: #ffffff;
+  font-size: 0.66rem;
+  font-weight: 800;
+}
+
+.service-card__note {
+  margin: 0;
+  font-size: 0.8rem;
+  opacity: 0.75;
+}
+
+.service-card__list li {
+  position: relative;
+  padding-left: 16px;
+  line-height: 1.35;
+}
+
+.service-card__list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.5em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+.service-card__link {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  color: var(--color-accent);
+}
+
+.service-card__link::after {
+  content: "\2197";
+  font-size: 0.85em;
+  transition: transform 0.25s ease;
+}
+
+.service-card__link:hover::after {
+  transform: translate(2px, -2px);
+}
+
+.services-cta {
+  margin-top: 64px;
+  padding: 56px 32px;
+  border-radius: 28px;
+  text-align: center;
+  color: #ffffff;
+  background: linear-gradient(135deg, #2f3c8f 0%, #4a5fc1 100%);
+  box-shadow: 0 20px 50px rgba(51, 65, 149, 0.3);
+}
+
+.services-cta h2 {
+  margin: 0 0 14px;
+  font-size: clamp(1.7rem, 3.5vw, 2.6rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.services-cta p {
+  margin: 0 auto 28px;
+  max-width: 480px;
+  line-height: 1.6;
+  opacity: 0.9;
+}
+
+.services-cta__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 28px;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #334195;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.services-cta__btn::after {
+  content: "\2197";
+  font-size: 0.85em;
+}
+
+.services-cta__btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+@media (max-width: 760px) {
+  .service-card__columns {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .services {
+    width: min(100% - 20px, var(--content-width));
+    padding-top: 48px;
+  }
+
+  .service-card {
+    padding: 22px;
+  }
+
+  .service-card__title {
+    font-size: 1.3rem;
+  }
+
+  .services-cta {
+    padding: 40px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-card,
+  .services-cta__btn,
+  .service-card__link::after {
+    transition: none;
+  }
+}

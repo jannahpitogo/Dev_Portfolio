@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 
 export const Route = createFileRoute("/services")({
@@ -251,6 +252,32 @@ const fadeUp = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } },
 };
 
+function BackToTop() {
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setVisible(window.scrollY > 400);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  return (
+    <button
+      type="button"
+      className={`back-to-top ${visible ? "back-to-top--visible" : ""}`}
+      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+      aria-label="Back to top"
+      tabIndex={visible ? 0 : -1}
+    >
+      <svg {...iconProps} width={18} height={18} aria-hidden="true">
+        <path d="M12 19V5M5 12l7-7 7 7" />
+      </svg>
+      Back to top
+    </button>
+  );
+}
+
 function Services() {
   return (
     <main className="services">
@@ -373,6 +400,8 @@ function Services() {
           Book an appointment
         </a>
       </motion.section>
+
+      <BackToTop />
     </main>
   );
 }

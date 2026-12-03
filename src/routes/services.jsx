@@ -23,6 +23,7 @@ const chip = (abbr, name, color) => ({ abbr, name, color });
 
 const services = [
   {
+    id: "website",
     title: "Website creation & management",
     category: "dev",
     description:
@@ -85,6 +86,7 @@ const services = [
     ),
   },
   {
+    id: "administrative",
     title: "Administrative",
     category: "creative",
     description:
@@ -132,6 +134,7 @@ const services = [
     ),
   },
   {
+    id: "creative",
     title: "Creative",
     category: "creative",
     description:
@@ -183,6 +186,7 @@ const services = [
     ),
   },
   {
+    id: "automation",
     title: "Workflow automations",
     category: "dev",
     description:
@@ -235,6 +239,13 @@ const services = [
   },
 ];
 
+const SERVICE_NAV = [
+  { id: "website", label: "Website" },
+  { id: "creative", label: "Creatives" },
+  { id: "administrative", label: "Administrative" },
+  { id: "automation", label: "Automation" },
+];
+
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } },
@@ -263,6 +274,14 @@ function Services() {
         </motion.p>
       </motion.header>
 
+      <nav className="services-nav" aria-label="Service categories">
+        {SERVICE_NAV.map((item) => (
+          <a key={item.id} href={`#${item.id}`} className="services-nav__link">
+            {item.label}
+          </a>
+        ))}
+      </nav>
+
       <motion.div
         className="services-grid"
         initial="hidden"
@@ -271,7 +290,12 @@ function Services() {
         variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.1 } } }}
       >
         {services.map((service) => (
-          <motion.article key={service.title} className="service-card" variants={fadeUp}>
+          <motion.article
+            key={service.title}
+            id={service.id}
+            className="service-card"
+            variants={fadeUp}
+          >
             <div className="service-card__head">
               <div className="service-card__icon">{service.icon}</div>
               <h2 className="service-card__title">{service.title}</h2>

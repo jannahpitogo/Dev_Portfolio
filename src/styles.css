@@ -421,6 +421,37 @@
   opacity: 0.85;
 }
 
+.services-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 40px;
+}
+
+.services-nav__link {
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--color-accent);
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.services-nav__link:hover,
+.services-nav__link:focus-visible {
+  background: var(--color-accent);
+  color: #ffffff;
+}
+
+.service-card {
+  scroll-margin-top: 110px;
+}
+
 .services-grid {
   display: grid;
   grid-template-columns: 1fr;

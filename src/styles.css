@@ -346,6 +346,25 @@
   color: var(--color-text);
 }
 
+.services-back {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 32px;
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: opacity 0.25s ease;
+}
+
+.services-back:hover {
+  opacity: 0.7;
+}
+
 .services-header {
   display: flex;
   flex-direction: column;

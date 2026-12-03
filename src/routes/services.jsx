@@ -243,6 +243,10 @@ const fadeUp = {
 function Services() {
   return (
     <main className="services">
+      <Link className="services-back" to="/">
+        <span aria-hidden="true">&larr;</span> Back to home
+      </Link>
+
       <motion.header
         className="services-header"
         initial="hidden"

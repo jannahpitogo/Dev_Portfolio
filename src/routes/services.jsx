@@ -276,7 +276,7 @@ function Services() {
 
       <nav className="services-nav" aria-label="Service categories">
         {SERVICE_NAV.map((item) => (
-          <a key={item.id} href={`#${item.id}`} className="services-nav__link">
+          <a key={item.id} href={`#${item.id}`} className="services-nav__link nav-book-btn">
             {item.label}
           </a>
         ))}

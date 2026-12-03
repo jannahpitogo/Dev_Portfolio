@@ -57,7 +57,7 @@ const workExperienceCreative = [
     },
     {
         title: "Graphic Designer & Virtual Assistant",
-        company: "Direct Client | Freelance Campaign | Jessica Lombardo",
+        company: "Direct Client | Freelance Campaign",
         description: "Provided virtual assistant support for real estate operations while creating social media graphics, marketing content, and website updates to support brand visibility and day-to-day business needs.",
         tools: ["Photoshop", "WordPress", "Administrative Support"],
         year: "2022",

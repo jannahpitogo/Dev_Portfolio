@@ -30,12 +30,18 @@ import namecheapLogo from "../assets/icons/tools/namecheap.svg";
 import netlifyLogo from "../assets/icons/tools/netlify.svg";
 import gmailLogo from "../assets/icons/tools/gmail.svg";
 import googleSheetsLogo from "../assets/icons/tools/googlesheets.svg";
-import googleDocsLogo from "../assets/icons/tools/googledocs.svg";
-import googleCalendarLogo from "../assets/icons/tools/googlecalendar.svg";
 import calendlyLogo from "../assets/icons/tools/calendly.svg";
 import makeLogo from "../assets/icons/tools/make.svg";
 import zapierLogo from "../assets/icons/tools/zapier.svg";
 import n8nLogo from "../assets/icons/tools/n8n.svg";
+import googleWorkspaceLogo from "../assets/icons/tools/googleworkspace.svg";
+import microsoftLogo from "../assets/icons/tools/microsoft.svg";
+import notionLogo from "../assets/icons/tools/notion.svg";
+import clickupLogo from "../assets/icons/tools/clickup.svg";
+import metaBusinessLogo from "../assets/icons/tools/metabusiness.svg";
+import claudeLogo from "../assets/icons/tools/claude.svg";
+import chatgptLogo from "../assets/icons/tools/chatgpt.svg";
+import editsLogo from "../assets/icons/tools/edits.jpg";
 
 export const Route = createFileRoute("/services")({
   component: Services,
@@ -98,7 +104,6 @@ const services = [
           chip(shopifyLogo, "Shopify"),
           chip(webflowLogo, "Webflow"),
           chip(squarespaceLogo, "Squarespace"),
-          chip(framerLogo, "Framer"),
         ],
       },
       {
@@ -153,15 +158,18 @@ const services = [
       {
         label: "Tools I work with",
         chips: [
-          chip(gmailLogo, "Gmail"),
-          chip(googleSheetsLogo, "Google Sheets"),
-          chip(googleDocsLogo, "Google Docs"),
-          chip(googleCalendarLogo, "Google Calendar"),
+          chip(googleWorkspaceLogo, "Google Workspace"),
+          chip(microsoftLogo, "Microsoft Services & Application"),
+          chip(notionLogo, "Notion"),
           chip(calendlyLogo, "Calendly"),
+          chip(clickupLogo, "ClickUp"),
+          chip(metaBusinessLogo, "Meta Business Suite"),
+          chip(claudeLogo, "Claude"),
+          chip(chatgptLogo, "ChatGPT"),
         ],
       },
     ],
-    note: "Don't see your tool? Just ask, I'm happy to work with what you already use.",
+    note: "Don't see your tool or servies that you want? Just ask, I'd be happy to provide what you need",
     icon: (
       <svg {...iconProps}>
         <rect x="4" y="3" width="16" height="18" rx="2" />
@@ -207,6 +215,7 @@ const services = [
           chip(premiereLogo, "Premiere Pro"),
           chip(davinciLogo, "DaVinci Resolve"),
           chip(capcutLogo, "CapCut"),
+          chip(editsLogo, "Edits"),
           chip(blenderLogo, "Blender"),
         ],
       },

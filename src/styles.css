@@ -349,34 +349,53 @@
 .services-header {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 18px;
+  align-items: flex-start;
+  text-align: left;
+  gap: 8px;
   margin-bottom: 48px;
 }
 
 .services-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
+  align-self: center;
+  text-align: center;
+  margin: 0 0 6px;
   color: var(--color-accent);
-  font-weight: 700;
-  font-size: 1.1rem;
-  letter-spacing: 0.02em;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+}
+
+@media (max-width: 768px) {
+  .services-header {
+    align-items: center;
+    text-align: center;
+  }
 }
 
 .services-title {
   margin: 0;
-  max-width: 760px;
-  font-size: clamp(2.2rem, 5vw, 3.6rem);
-  font-weight: 800;
+  align-self: center;
+  text-align: center;
+  max-width: 960px;
+  color: var(--color-accent);
+  font-family: var(--font-sans);
+  font-size: clamp(2.3rem, 4.5vw, 3.25rem);
+  font-weight: bolder;
   line-height: 1.05;
-  letter-spacing: -0.02em;
+  
+}
+
+@media (max-width: 480px) {
+  .services-title {
+    font-size: 2.15rem;
+  }
 }
 
 .services-intro {
   margin: 0;
-  max-width: 560px;
+  align-self: center;
+  text-align: center;
+  max-width: 760px;
   font-size: 1rem;
   line-height: 1.6;
   color: var(--color-text);

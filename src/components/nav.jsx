@@ -31,6 +31,7 @@ export default function Nav() {
           <Link to="/" onClick={closeMenu}>HOME</Link>
           <Link to="/" hash="work" onClick={closeMenu}>WORK</Link>
           <Link to="/" hash="experiences" onClick={closeMenu}>EXPERIENCES</Link>
+          <Link to="/services" onClick={closeMenu}>SERVICES</Link>
           <Link to="/" hash="about" onClick={closeMenu}>ABOUT</Link>
           <Link to="/" hash="contact" onClick={closeMenu}>CONTACT</Link>
 

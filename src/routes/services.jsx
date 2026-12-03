@@ -249,10 +249,7 @@ function Services() {
         animate="visible"
         variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.1 } } }}
       >
-        <motion.span className="services-eyebrow" variants={fadeUp}>
-          <span className="circle" aria-hidden="true"></span>
-          SERVICES
-        </motion.span>
+        <motion.p className="services-eyebrow" variants={fadeUp}>SERVICES</motion.p>
         <motion.h1 className="services-title" variants={fadeUp}>
           What I can build &amp; automate for you
         </motion.h1>

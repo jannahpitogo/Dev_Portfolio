@@ -141,6 +141,12 @@
   gap: 12px;
 }
 
+/* Hero buttons share one size so "Book an appointment" and "Explore services" match */
+.hero-cta-row .nav-book-btn {
+  width: 200px;
+  justify-content: center;
+}
+
 .nav-book-btn {
   position: relative;
   display: inline-flex;

@@ -39,14 +39,78 @@ function ImageInput({ id, value, onChange, onError }) {
   );
 }
 
-function GalleryInput({ value, onChange, onError }) {
-  const update = (index, src) => onChange(value.map((item, i) => (i === index ? src : item)));
-  const remove = (index) => onChange(value.filter((_, i) => i !== index));
-  const move = (index, offset) => {
-    const next = [...value];
-    [next[index], next[index + offset]] = [next[index + offset], next[index]];
-    onChange(next);
-  };
+const MAX_GALLERY_IMAGES = 30;
+const PARALLEL_UPLOADS = 3;
+const ACCEPTED_TYPES = "image/jpeg,image/png,image/webp,image/avif";
+
+// `onChange` takes an updater function (prev => next), so uploads finishing at
+// different times never overwrite each other.
+function GalleryInput({ value, onChange, onError, onBusyChange }) {
+  const [progress, setProgress] = useState(null); // { done, total } while a batch runs
+  const [failures, setFailures] = useState([]);
+
+  const update = (index, src) => onChange((prev) => prev.map((item, i) => (i === index ? src : item)));
+  const remove = (index) => onChange((prev) => prev.filter((_, i) => i !== index));
+  const move = (index, offset) =>
+    onChange((prev) => {
+      const next = [...prev];
+      [next[index], next[index + offset]] = [next[index + offset], next[index]];
+      return next;
+    });
+
+  async function uploadBatch(event) {
+    const picked = [...(event.target.files || [])];
+    event.target.value = "";
+    if (!picked.length) return;
+
+    const room = MAX_GALLERY_IMAGES - value.length;
+    const files = picked.slice(0, Math.max(room, 0));
+    const skipped = picked.length - files.length;
+    const failed = skipped ? [`${skipped} file(s) skipped: a gallery holds at most ${MAX_GALLERY_IMAGES} images.`] : [];
+    if (!files.length) {
+      setFailures(failed);
+      return;
+    }
+
+    setFailures([]);
+    setProgress({ done: 0, total: files.length });
+    onBusyChange(true);
+
+    // Upload a few at a time, but add them to the gallery in the order they were picked.
+    const results = new Array(files.length);
+    let nextToAdd = 0;
+    let nextToStart = 0;
+    const addReady = () => {
+      const ready = [];
+      while (nextToAdd < files.length && results[nextToAdd] !== undefined) {
+        if (results[nextToAdd]) ready.push(results[nextToAdd]);
+        nextToAdd++;
+      }
+      if (ready.length) onChange((prev) => [...prev, ...ready]);
+    };
+    const worker = async () => {
+      while (nextToStart < files.length) {
+        const index = nextToStart++;
+        try {
+          results[index] = await uploadImage(files[index]);
+        } catch (err) {
+          if (err.status === 401) return onError(err);
+          results[index] = null;
+          failed.push(`${files[index].name}: ${err.message}`);
+        }
+        setProgress((p) => ({ ...p, done: p.done + 1 }));
+        addReady();
+      }
+    };
+
+    try {
+      await Promise.all(Array.from({ length: Math.min(PARALLEL_UPLOADS, files.length) }, worker));
+    } finally {
+      setProgress(null);
+      setFailures(failed);
+      onBusyChange(false);
+    }
+  }
 
   return (
     <div className="admin-gallery">
@@ -72,9 +136,37 @@ function GalleryInput({ value, onChange, onError }) {
           </div>
         </div>
       ))}
-      <button type="button" className="admin-btn" onClick={() => onChange([...value, ""])}>
-        + Add image
-      </button>
+
+      {failures.length ? (
+        <div className="admin-error" role="alert">
+          Some images were not added:
+          <ul className="admin-gallery__failures">
+            {failures.map((message, i) => (
+              <li key={i}>{message}</li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+
+      <div className="admin-gallery__add">
+        <label className={`admin-btn admin-btn--primary ${progress || value.length >= MAX_GALLERY_IMAGES ? "admin-btn--disabled" : ""}`}>
+          {progress ? `Uploading ${progress.done} of ${progress.total}...` : "Upload images"}
+          <input
+            type="file"
+            accept={ACCEPTED_TYPES}
+            multiple
+            onChange={uploadBatch}
+            disabled={Boolean(progress) || value.length >= MAX_GALLERY_IMAGES}
+            hidden
+          />
+        </label>
+        <button type="button" className="admin-btn" onClick={() => onChange((prev) => [...prev, ""])} disabled={Boolean(progress)}>
+          + Add by URL
+        </button>
+        <span className="admin-hint">
+          {value.length} of {MAX_GALLERY_IMAGES}. You can pick several files at once.
+        </span>
+      </div>
     </div>
   );
 }
@@ -87,10 +179,13 @@ export default function ProjectForm({ category, section, project, onSaved, onCan
   const [slugTouched, setSlugTouched] = useState(!isNew);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [uploading, setUploading] = useState(false);
 
   const slug = slugTouched ? state.slug : suggestSlug(section, state);
 
-  const set = (name, value) => setState((prev) => ({ ...prev, [name]: value }));
+  // `value` may be an updater function (prev => next), like React's setState.
+  const set = (name, value) =>
+    setState((prev) => ({ ...prev, [name]: typeof value === "function" ? value(prev[name]) : value }));
 
   const handleError = (err) => {
     if (err.status === 401) onUnauthorized();
@@ -139,7 +234,14 @@ export default function ProjectForm({ category, section, project, onSaved, onCan
         if (field.kind === "image") {
           input = <ImageInput id={id} value={state[field.name]} onChange={(v) => set(field.name, v)} onError={handleError} />;
         } else if (field.kind === "images") {
-          input = <GalleryInput value={state[field.name]} onChange={(v) => set(field.name, v)} onError={handleError} />;
+          input = (
+            <GalleryInput
+              value={state[field.name]}
+              onChange={(v) => set(field.name, v)}
+              onError={handleError}
+              onBusyChange={setUploading}
+            />
+          );
         } else if (field.kind === "textarea" || field.kind === "lines") {
           input = <textarea rows={field.rows || 4} {...common} />;
         } else {
@@ -181,8 +283,8 @@ export default function ProjectForm({ category, section, project, onSaved, onCan
         <button type="button" className="admin-btn" onClick={onCancel} disabled={busy}>
           Cancel
         </button>
-        <button type="submit" className="admin-btn admin-btn--primary" disabled={busy}>
-          {busy ? "Saving..." : isNew ? "Create project" : "Save changes"}
+        <button type="submit" className="admin-btn admin-btn--primary" disabled={busy || uploading}>
+          {uploading ? "Waiting for uploads..." : busy ? "Saving..." : isNew ? "Create project" : "Save changes"}
         </button>
       </div>
     </form>

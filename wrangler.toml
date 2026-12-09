@@ -1,0 +1,15 @@
+name = "jannahpitogo"
+compatibility_date = "2026-12-01"
+pages_build_output_dir = "dist"
+
+# Binding names DB and IMAGES are what the code in functions/ reads: keep them.
+# Local dev (`npm run dev:api`) uses a local copy of both in .wrangler/
+[[d1_databases]]
+binding = "DB"
+database_name = "portfolio-db"
+database_id = "8797de7f-e8b9-4b19-9147-095f65b76407"
+migrations_dir = "migrations"
+
+[[r2_buckets]]
+binding = "IMAGES"
+bucket_name = "portfolio-images"

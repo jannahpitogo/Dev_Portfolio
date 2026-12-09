@@ -3,7 +3,6 @@ import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 
 // Local logos already used elsewhere on the site
-import framerLogo from "../assets/icons/creative/framer.webp";
 import canvaLogo from "../assets/icons/creative/canva.webp";
 import figmaLogo from "../assets/icons/creative/figma.webp";
 import photoshopLogo from "../assets/icons/creative/photoshop.webp";

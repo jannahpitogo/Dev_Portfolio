@@ -1,27 +1,32 @@
-import { createFileRoute } from '@tanstack/react-router'
-import { Link } from '@tanstack/react-router'
-import projectsCreative from '../data/projects_creative.json'
+import { Link, createFileRoute, notFound } from '@tanstack/react-router'
+import { loadProjects } from '../lib/projects.js'
 
 export const Route = createFileRoute('/$slug')({
-  component: projectPage,
+  loader: async ({ params }) => {
+    const { creative } = await loadProjects()
+    const project = creative.main.find((item) => item.slug === params.slug)
+    if (!project) throw notFound()
+    return project
+  },
+  component: ProjectPage,
+  notFoundComponent: ProjectNotFound,
 })
 
-function projectPage() {
-  const { slug } = Route.useParams()
-  const project = projectsCreative.find((item) => item.slug === slug)
+function ProjectNotFound() {
+  return (
+    <section className="project-case-study project-case-study--empty">
+      <div className="project-case-study__wrap">
+        <Link to="/" className="project-case-study__back">
+          ← Back to Home
+        </Link>
+        <p>Project not found.</p>
+      </div>
+    </section>
+  )
+}
 
-  if (!project) {
-    return (
-      <section className="project-case-study project-case-study--empty">
-        <div className="project-case-study__wrap">
-          <Link to="/" className="project-case-study__back">
-            ← Back to Home
-          </Link>
-          <p>Project not found.</p>
-        </div>
-      </section>
-    )
-  }
+function ProjectPage() {
+  const project = Route.useLoaderData()
 
   return (
     <article className="project-case-study">

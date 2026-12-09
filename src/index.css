@@ -2054,6 +2054,11 @@ footer {
 .photo-gallery {
   position: relative;
   z-index: 200;
+  transition: opacity 0.25s ease;
+}
+
+.photo-gallery[data-closed] {
+  opacity: 0;
 }
 
 .photo-gallery__backdrop {
@@ -2078,6 +2083,19 @@ footer {
   border-radius: 12px;
   background: var(--color-card);
   color: var(--color-text);
+  transition: scale 0.25s ease, translate 0.25s ease;
+}
+
+.photo-gallery__panel[data-closed] {
+  scale: 0.95;
+  translate: 0 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-gallery,
+  .photo-gallery__panel {
+    transition: none;
+  }
 }
 
 .photo-gallery__header {
@@ -2133,19 +2151,24 @@ footer {
 }
 
 .photo-gallery__full {
-  display: block;
+  position: absolute;
+  inset: 0;
   width: 100%;
-  max-height: calc(100vh - 100px);
+  height: 100%;
   object-fit: contain;
   padding: 4px 56px 16px;
 }
 
+/* Fixed height so the modal doesn't jump between photos of different shapes. */
 .photo-gallery__viewer {
   position: relative;
+  height: min(800px, calc(100vh - 100px));
+  overflow: hidden;
 }
 
 .photo-gallery__arrow {
   position: absolute;
+  z-index: 1;
   top: 50%;
   translate: 0 -50%;
   display: grid;

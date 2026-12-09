@@ -9,6 +9,8 @@ import PhotoGallery from "./gallery.jsx";
 
 export default function Work({ activeCategory }) {
   const [galleryProject, setGalleryProject] = useState(null);
+  // Separate from the project so its photos stay on screen while the modal fades out.
+  const [isGalleryOpen, setIsGalleryOpen] = useState(false);
   const projectVariants = {
     hidden: {
       opacity: 0,
@@ -67,7 +69,10 @@ export default function Work({ activeCategory }) {
                   className="creative-card creative-card--clickable"
                   variants={projectVariants}
                   // The View Project button has no handler of its own: its click bubbles up to here.
-                  onClick={() => setGalleryProject(project)}
+                  onClick={() => {
+                    setGalleryProject(project);
+                    setIsGalleryOpen(true);
+                  }}
                 >
                   <div className="creative-card__index">{String(index + 1).padStart(2, "0")}</div>
 
@@ -102,7 +107,12 @@ export default function Work({ activeCategory }) {
           <CreativeLongForm />
         </div>
         {galleryProject ? (
-          <PhotoGallery project={galleryProject} onClose={() => setGalleryProject(null)} />
+          <PhotoGallery
+            key={galleryProject.id}
+            open={isGalleryOpen}
+            project={galleryProject}
+            onClose={() => setIsGalleryOpen(false)}
+          />
         ) : null}
       </section>
     );

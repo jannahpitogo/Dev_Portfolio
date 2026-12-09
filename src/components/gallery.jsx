@@ -1,15 +1,28 @@
 import { Dialog, DialogPanel, DialogTitle } from "@headlessui/react";
+import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { useEffect, useState } from "react";
 
 // Instagram-profile style grid of a project's photos. Clicking a tile enlarges it.
-export default function PhotoGallery({ project, onClose }) {
+export default function PhotoGallery({ open, project, onClose }) {
   const [selected, setSelected] = useState(null); // index into photos
+  const [direction, setDirection] = useState(1); // 1 = next, -1 = previous
   const photos = [project.hero?.image, ...(project.images || [])].filter(Boolean);
   const isEnlarged = selected !== null;
 
   // Wraps around at both ends.
-  const step = (offset) =>
+  const step = (offset) => {
+    setDirection(offset);
     setSelected((index) => (index + offset + photos.length) % photos.length);
+  };
+
+  // Load the neighbouring photos early so stepping doesn't flash a blank frame.
+  useEffect(() => {
+    if (selected === null) return;
+
+    for (const offset of [-1, 1]) {
+      new Image().src = photos[(selected + offset + photos.length) % photos.length];
+    }
+  });
 
   useEffect(() => {
     if (!isEnlarged) return;
@@ -27,11 +40,11 @@ export default function PhotoGallery({ project, onClose }) {
   const handleClose = () => (isEnlarged ? setSelected(null) : onClose());
 
   return (
-    <Dialog open onClose={handleClose} className="photo-gallery">
+    <Dialog open={open} onClose={handleClose} transition className="photo-gallery">
       <div className="photo-gallery__backdrop" aria-hidden="true" />
 
       <div className="photo-gallery__container">
-        <DialogPanel className="photo-gallery__panel">
+        <DialogPanel transition className="photo-gallery__panel">
           <header className="photo-gallery__header">
             <DialogTitle className="photo-gallery__title">{project.title}</DialogTitle>
             <button
@@ -54,11 +67,26 @@ export default function PhotoGallery({ project, onClose }) {
               >
                 ‹
               </button>
-              <img
-                src={photos[selected]}
-                alt={`${project.title} photo ${selected + 1} of ${photos.length}`}
-                className="photo-gallery__full"
-              />
+              <MotionConfig reducedMotion="user">
+                <AnimatePresence initial={false} custom={direction}>
+                  <motion.img
+                    key={selected}
+                    src={photos[selected]}
+                    alt={`${project.title} photo ${selected + 1} of ${photos.length}`}
+                    className="photo-gallery__full"
+                    custom={direction}
+                    variants={{
+                      enter: (way) => ({ opacity: 0, x: way * 40 }),
+                      center: { opacity: 1, x: 0 },
+                      exit: (way) => ({ opacity: 0, x: way * -40 }),
+                    }}
+                    initial="enter"
+                    animate="center"
+                    exit="exit"
+                    transition={{ duration: 0.3, ease: "easeOut" }}
+                  />
+                </AnimatePresence>
+              </MotionConfig>
               <button
                 type="button"
                 className="photo-gallery__arrow photo-gallery__arrow--next"

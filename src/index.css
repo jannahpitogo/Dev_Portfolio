@@ -683,6 +683,20 @@ p {
 
 .creative-card--clickable {
   cursor: pointer;
+  transition: translate 0.25s ease, scale 0.25s ease, filter 0.25s ease;
+}
+
+.creative-card--clickable:hover,
+.creative-card--clickable:focus-within {
+  translate: 0 -8px;
+  scale: 1.03;
+  filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.25));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creative-card--clickable {
+    transition: none;
+  }
 }
 
 .creative-card__index {

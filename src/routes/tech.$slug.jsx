@@ -1,27 +1,33 @@
-import { createFileRoute, Link } from '@tanstack/react-router'
-import projectsTech from '../data/projects_tech.json'
+import { createFileRoute, Link, notFound } from '@tanstack/react-router'
+import { loadProjects } from '../lib/projects.js'
 
 export const Route = createFileRoute('/tech/$slug')({
+  loader: async ({ params }) => {
+    const { dev } = await loadProjects()
+    const project = dev.find((item) => item.slug === params.slug)
+    // Only dev projects with written docs have a page; the rest link out.
+    if (!project?.docs) throw notFound()
+    return project
+  },
   component: TechProjectDocs,
+  notFoundComponent: TechProjectNotFound,
 })
 
+function TechProjectNotFound() {
+  return (
+    <section className="project-case-study project-case-study--empty">
+      <div className="project-case-study__wrap">
+        <Link to="/" hash="work" className="project-case-study__back">
+          ← Back to Home
+        </Link>
+        <p>Project not found.</p>
+      </div>
+    </section>
+  )
+}
+
 function TechProjectDocs() {
-  const { slug } = Route.useParams()
-  const project = projectsTech.find((item) => item.slug === slug)
-
-  if (!project || !project.docs) {
-    return (
-      <section className="project-case-study project-case-study--empty">
-        <div className="project-case-study__wrap">
-          <Link to="/" hash="work" className="project-case-study__back">
-            ← Back to Home
-          </Link>
-          <p>Project not found.</p>
-        </div>
-      </section>
-    )
-  }
-
+  const project = Route.useLoaderData()
   const { docs } = project
 
   return (

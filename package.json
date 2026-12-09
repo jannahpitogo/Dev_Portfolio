@@ -5,10 +5,15 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:api": "wrangler pages dev --port 8788 --ip 127.0.0.1",
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "optimize:images": "node scripts/optimize-images.mjs"
+    "optimize:images": "node scripts/optimize-images.mjs",
+    "db:migrate": "wrangler d1 migrations apply portfolio-db --local",
+    "db:migrate:remote": "wrangler d1 migrations apply portfolio-db --remote",
+    "db:seed": "node scripts/seed-d1.mjs",
+    "db:seed:remote": "node scripts/seed-d1.mjs --remote"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
@@ -32,6 +37,7 @@
     "eslint-plugin-react-refresh": "^0.5.3",
     "globals": "^17.7.0",
     "sharp": "^0.35.6",
-    "vite": "^8.1.1"
+    "vite": "^8.1.1",
+    "wrangler": "^4.172.1"
   }
 }

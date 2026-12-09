@@ -16,9 +16,15 @@ export const Route = createFileRoute("/")({
 export default function Home() {
   const search = Route.useSearch();
   const [activeCategory, setActiveCategory] = useState(search.category ?? "dev");
+  const [syncedCategory, setSyncedCategory] = useState(search.category);
+
+  // Follow the URL when ?category= changes (adjusting state during render, not in an effect).
+  if (search.category !== syncedCategory) {
+    setSyncedCategory(search.category);
+    setActiveCategory(search.category ?? "dev");
+  }
 
   useEffect(() => {
-    setActiveCategory(search.category ?? "dev");
     sessionStorage.setItem("portfolio-category", search.category ?? "dev");
   }, [search.category]);
 

@@ -13,7 +13,8 @@ export default function Nav() {
   const { pathname } = location
   let category = location.search?.category
   if (!category) {
-    if (pathname.startsWith("/tech/")) category = "dev"
+    if (pathname.startsWith("/admin")) category = sessionStorage.getItem("portfolio-category")
+    else if (pathname.startsWith("/tech/")) category = "dev"
     else if (pathname !== "/" && pathname !== "/services") category = "creative"
     else category = sessionStorage.getItem("portfolio-category")
   }

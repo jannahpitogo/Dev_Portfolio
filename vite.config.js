@@ -9,4 +9,10 @@ export default defineConfig({
     react(),
     tailwindcss(),
   ],
+  server: {
+    // API routes are Pages Functions: run `npm run dev:api` alongside `npm run dev`.
+    proxy: {
+      "/api": "http://127.0.0.1:8788",
+    },
+  },
 });

@@ -1,13 +1,14 @@
 import { Link } from "@tanstack/react-router";
 import { motion } from "motion/react";
 import { useState } from "react";
-import devProjects from "../data/projects_tech.json";
-import creativeProjects from "../data/projects_creative.json";
+import { useProjects } from "../lib/projects.js";
 import { CreativeLongForm, CreativeShorts } from "./video.jsx";
 import PhotoGallery from "./gallery.jsx";
 
 
 export default function Work({ activeCategory }) {
+  const { dev: devProjects, creative } = useProjects();
+  const creativeProjects = creative.main;
   const [galleryProject, setGalleryProject] = useState(null);
   // Separate from the project so its photos stay on screen while the modal fades out.
   const [isGalleryOpen, setIsGalleryOpen] = useState(false);
@@ -61,11 +62,13 @@ export default function Work({ activeCategory }) {
           >
             {creativeProjects.map((project, index) => {
               const firstImage = project.hero?.image || project.images?.[0] || "/images/BubbleMachine.png";
-              const projectTypes = Array.isArray(project.type) ? project.type : [project.type || "Creative"];
+              // Projects added from the dashboard have tools instead of types.
+              const labels = [project.type, project.tools].find((list) => Array.isArray(list) && list.length);
+              const projectTypes = labels || [typeof project.type === "string" && project.type ? project.type : "Creative"];
 
               return (
                 <motion.article
-                  key={`${project.id || project.title}-${index}`}
+                  key={project.slug || `${project.title}-${index}`}
                   className="creative-card creative-card--clickable"
                   variants={projectVariants}
                   // The View Project button has no handler of its own: its click bubbles up to here.
@@ -103,12 +106,12 @@ export default function Work({ activeCategory }) {
               );
             })}
           </motion.div>
-          <CreativeShorts />
-          <CreativeLongForm />
+          <CreativeShorts videos={creative.shorts} />
+          <CreativeLongForm videos={creative.long} />
         </div>
         {galleryProject ? (
           <PhotoGallery
-            key={galleryProject.id}
+            key={galleryProject.slug}
             open={isGalleryOpen}
             project={galleryProject}
             onClose={() => setIsGalleryOpen(false)}

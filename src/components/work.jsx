@@ -1,11 +1,16 @@
 import { Link } from "@tanstack/react-router";
 import { motion } from "motion/react";
+import { useState } from "react";
 import devProjects from "../data/projects_tech.json";
 import creativeProjects from "../data/projects_creative.json";
 import { CreativeLongForm, CreativeShorts } from "./video.jsx";
+import PhotoGallery from "./gallery.jsx";
 
 
 export default function Work({ activeCategory }) {
+  const [galleryProject, setGalleryProject] = useState(null);
+  // Separate from the project so its photos stay on screen while the modal fades out.
+  const [isGalleryOpen, setIsGalleryOpen] = useState(false);
   const projectVariants = {
     hidden: {
       opacity: 0,
@@ -61,8 +66,13 @@ export default function Work({ activeCategory }) {
               return (
                 <motion.article
                   key={`${project.id || project.title}-${index}`}
-                  className="creative-card"
+                  className="creative-card creative-card--clickable"
                   variants={projectVariants}
+                  // The View Project button has no handler of its own: its click bubbles up to here.
+                  onClick={() => {
+                    setGalleryProject(project);
+                    setIsGalleryOpen(true);
+                  }}
                 >
                   <div className="creative-card__index">{String(index + 1).padStart(2, "0")}</div>
 
@@ -77,9 +87,9 @@ export default function Work({ activeCategory }) {
 
                   <div className="creative-card__footer">
                     <h3 className="creative-card__title">{project.title}</h3>
-                    <Link to={`/${project.slug || project.id || project.title}`} className="creative-card__button">
+                    <button type="button" className="creative-card__button">
                       View Project <span aria-hidden="true">↗</span>
-                    </Link>
+                    </button>
                   </div>
 
                   <div className="creative-card__types">
@@ -96,6 +106,14 @@ export default function Work({ activeCategory }) {
           <CreativeShorts />
           <CreativeLongForm />
         </div>
+        {galleryProject ? (
+          <PhotoGallery
+            key={galleryProject.id}
+            open={isGalleryOpen}
+            project={galleryProject}
+            onClose={() => setIsGalleryOpen(false)}
+          />
+        ) : null}
       </section>
     );
   }

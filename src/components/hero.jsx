@@ -74,7 +74,7 @@ export default function Hero({ setActiveCategory, activeCategory }) {
           <h1 className="hero-title hero-title--creative">
             <motion.span
               key={activeCategory}
-              style={{ display: "block", whiteSpace: "nowrap", fontSize: "clamp(1rem, 3.5vw, 3.5rem)" }}
+              className="hero-title__creative-text"
               initial={{ y: -100, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{

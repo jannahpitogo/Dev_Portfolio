@@ -198,6 +198,23 @@ textarea {
   overflow-wrap: normal;
 }
 
+.hero-title__creative-text {
+  display: block;
+  white-space: nowrap;
+  font-size: clamp(1rem, 3.5vw, 3.5rem);
+}
+
+@media (max-width: 768px) {
+  .hero-title--creative {
+    width: 100%;
+  }
+
+  .hero-title__creative-text {
+    white-space: normal;
+    font-size: clamp(2rem, 10vw, 3.4rem);
+  }
+}
+
 .hero-content {
   display: flex; 
   flex-direction: column;

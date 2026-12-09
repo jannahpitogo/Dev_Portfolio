@@ -1,11 +1,14 @@
 import { Link } from "@tanstack/react-router";
 import { motion } from "motion/react";
+import { useState } from "react";
 import devProjects from "../data/projects_tech.json";
 import creativeProjects from "../data/projects_creative.json";
 import { CreativeLongForm, CreativeShorts } from "./video.jsx";
+import PhotoGallery from "./gallery.jsx";
 
 
 export default function Work({ activeCategory }) {
+  const [galleryProject, setGalleryProject] = useState(null);
   const projectVariants = {
     hidden: {
       opacity: 0,
@@ -77,9 +80,9 @@ export default function Work({ activeCategory }) {
 
                   <div className="creative-card__footer">
                     <h3 className="creative-card__title">{project.title}</h3>
-                    <Link to={`/${project.slug || project.id || project.title}`} className="creative-card__button">
+                    <button type="button" className="creative-card__button" onClick={() => setGalleryProject(project)}>
                       View Project <span aria-hidden="true">↗</span>
-                    </Link>
+                    </button>
                   </div>
 
                   <div className="creative-card__types">
@@ -96,6 +99,9 @@ export default function Work({ activeCategory }) {
           <CreativeShorts />
           <CreativeLongForm />
         </div>
+        {galleryProject ? (
+          <PhotoGallery project={galleryProject} onClose={() => setGalleryProject(null)} />
+        ) : null}
       </section>
     );
   }

@@ -64,8 +64,10 @@ export default function Work({ activeCategory }) {
               return (
                 <motion.article
                   key={`${project.id || project.title}-${index}`}
-                  className="creative-card"
+                  className="creative-card creative-card--clickable"
                   variants={projectVariants}
+                  // The View Project button has no handler of its own: its click bubbles up to here.
+                  onClick={() => setGalleryProject(project)}
                 >
                   <div className="creative-card__index">{String(index + 1).padStart(2, "0")}</div>
 
@@ -80,7 +82,7 @@ export default function Work({ activeCategory }) {
 
                   <div className="creative-card__footer">
                     <h3 className="creative-card__title">{project.title}</h3>
-                    <button type="button" className="creative-card__button" onClick={() => setGalleryProject(project)}>
+                    <button type="button" className="creative-card__button">
                       View Project <span aria-hidden="true">↗</span>
                     </button>
                   </div>

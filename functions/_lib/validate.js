@@ -132,6 +132,21 @@ const shapes = {
 };
 shapes["creative/long"] = shapes["creative/shorts"];
 
+// Drops fields the request did not send, so a form that shows only some fields
+// never blanks out the rest of a stored project when it is edited.
+function onlyProvided(value, body) {
+  const out = {};
+  for (const [key, cleaned] of Object.entries(value)) {
+    if (body[key] === undefined) continue;
+    if (key === "hero") {
+      out.hero = Object.fromEntries(Object.entries(cleaned).filter(([k]) => body.hero?.[k] !== undefined));
+    } else {
+      out[key] = cleaned;
+    }
+  }
+  return out;
+}
+
 export function isValidPlacement(category, section) {
   return Boolean(SECTIONS[category]?.includes(section));
 }
@@ -140,7 +155,7 @@ export function isValidPlacement(category, section) {
 export function validateProject(category, section, body) {
   try {
     if (!isValidPlacement(category, section)) fail("Unknown category or section.");
-    const value = shapes[`${category}/${section}`](body);
+    const value = onlyProvided(shapes[`${category}/${section}`](body), body);
     value.slug = slug(body.slug);
     return { value };
   } catch (err) {

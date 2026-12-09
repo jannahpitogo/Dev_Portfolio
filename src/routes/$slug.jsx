@@ -45,7 +45,7 @@ function ProjectPage() {
           </div>
 
           <h1 className="project-case-study__title">{project.title}</h1>
-          <p className="project-case-study__lede">{project.hero?.description}</p>
+          {project.hero?.description ? <p className="project-case-study__lede">{project.hero.description}</p> : null}
         </header>
 
         <div className="project-case-study__gallery">
@@ -64,55 +64,73 @@ function ProjectPage() {
           ) : null}
         </div>
 
-        <section className="project-case-study__section">
-          <div className="project-case-study__label">TOOLS</div>
-          <div className="project-case-study__tags">
-            {project.tools?.map((tech) => (
-              <span key={tech} className="project-case-study__tag">
-                {tech}
-              </span>
-            ))}
-          </div>
-          <div className="project-case-study__label">TYPE</div>
-          <div className="project-case-study__tags">
-            {project.type?.map((tech) => (
-              <span key={tech} className="project-case-study__tag">
-                {tech}
-              </span>
-            ))}
-          </div>
-        </section>
+        {project.tools?.length || project.type?.length ? (
+          <section className="project-case-study__section">
+            {project.tools?.length ? (
+              <>
+                <div className="project-case-study__label">TOOLS</div>
+                <div className="project-case-study__tags">
+                  {project.tools.map((tech) => (
+                    <span key={tech} className="project-case-study__tag">
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </>
+            ) : null}
+            {project.type?.length ? (
+              <>
+                <div className="project-case-study__label">TYPE</div>
+                <div className="project-case-study__tags">
+                  {project.type.map((tech) => (
+                    <span key={tech} className="project-case-study__tag">
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </>
+            ) : null}
+          </section>
+        ) : null}
 
         <div className="project-case-study__content">
-          <section className="project-case-study__section">
-            <div className="project-case-study__label">Overview</div>
-            <p>{project.overview}</p>
-          </section>
+          {project.overview ? (
+            <section className="project-case-study__section">
+              <div className="project-case-study__label">Overview</div>
+              <p>{project.overview}</p>
+            </section>
+          ) : null}
 
-          <section className="project-case-study__section project-case-study__section--split">
-            <div>
-              <div className="project-case-study__label">Problem</div>
-              <p>{project.problem}</p>
-            </div>
-            <div>
-              <div className="project-case-study__label">Solution</div>
-              <p>{project.solution}</p>
-            </div>
-          </section>
+          {project.problem || project.solution ? (
+            <section className="project-case-study__section project-case-study__section--split">
+              <div>
+                <div className="project-case-study__label">Problem</div>
+                <p>{project.problem}</p>
+              </div>
+              <div>
+                <div className="project-case-study__label">Solution</div>
+                <p>{project.solution}</p>
+              </div>
+            </section>
+          ) : null}
 
-          <section className="project-case-study__section">
-            <div className="project-case-study__label">Process</div>
-            <ol className="project-case-study__list">
-              {project.process?.map((step) => (
-                <li key={step}>{step}</li>
-              ))}
-            </ol>
-          </section>
+          {project.process?.length ? (
+            <section className="project-case-study__section">
+              <div className="project-case-study__label">Process</div>
+              <ol className="project-case-study__list">
+                {project.process.map((step) => (
+                  <li key={step}>{step}</li>
+                ))}
+              </ol>
+            </section>
+          ) : null}
 
-          <section className="project-case-study__section">
-            <div className="project-case-study__label">Outcome</div>
-            <p>{project.outcome}</p>
-          </section>
+          {project.outcome ? (
+            <section className="project-case-study__section">
+              <div className="project-case-study__label">Outcome</div>
+              <p>{project.outcome}</p>
+            </section>
+          ) : null}
         </div>
 
         <Link

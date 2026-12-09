@@ -62,7 +62,9 @@ export default function Work({ activeCategory }) {
           >
             {creativeProjects.map((project, index) => {
               const firstImage = project.hero?.image || project.images?.[0] || "/images/BubbleMachine.png";
-              const projectTypes = Array.isArray(project.type) ? project.type : [project.type || "Creative"];
+              // Projects added from the dashboard have tools instead of types.
+              const labels = [project.type, project.tools].find((list) => Array.isArray(list) && list.length);
+              const projectTypes = labels || [typeof project.type === "string" && project.type ? project.type : "Creative"];
 
               return (
                 <motion.article

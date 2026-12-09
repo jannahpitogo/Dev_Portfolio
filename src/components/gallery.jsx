@@ -1,13 +1,30 @@
 import { Dialog, DialogPanel, DialogTitle } from "@headlessui/react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 // Instagram-profile style grid of a project's photos. Clicking a tile enlarges it.
 export default function PhotoGallery({ project, onClose }) {
-  const [selected, setSelected] = useState(null);
+  const [selected, setSelected] = useState(null); // index into photos
   const photos = [project.hero?.image, ...(project.images || [])].filter(Boolean);
+  const isEnlarged = selected !== null;
+
+  // Wraps around at both ends.
+  const step = (offset) =>
+    setSelected((index) => (index + offset + photos.length) % photos.length);
+
+  useEffect(() => {
+    if (!isEnlarged) return;
+
+    const handleKey = (event) => {
+      if (event.key === "ArrowLeft") step(-1);
+      if (event.key === "ArrowRight") step(1);
+    };
+
+    window.addEventListener("keydown", handleKey);
+    return () => window.removeEventListener("keydown", handleKey);
+  });
 
   // Escape or a backdrop click steps back to the grid first, then closes.
-  const handleClose = () => (selected ? setSelected(null) : onClose());
+  const handleClose = () => (isEnlarged ? setSelected(null) : onClose());
 
   return (
     <Dialog open onClose={handleClose} className="photo-gallery">
@@ -21,14 +38,36 @@ export default function PhotoGallery({ project, onClose }) {
               type="button"
               className="photo-gallery__control"
               onClick={handleClose}
-              aria-label={selected ? "Back to all photos" : "Close gallery"}
+              aria-label={isEnlarged ? "Back to all photos" : "Close gallery"}
             >
-              {selected ? "←" : "✕"}
+              {isEnlarged ? "←" : "✕"}
             </button>
           </header>
 
-          {selected ? (
-            <img src={selected} alt={project.title} className="photo-gallery__full" />
+          {isEnlarged ? (
+            <div className="photo-gallery__viewer">
+              <button
+                type="button"
+                className="photo-gallery__arrow photo-gallery__arrow--prev"
+                onClick={() => step(-1)}
+                aria-label="Previous photo"
+              >
+                ‹
+              </button>
+              <img
+                src={photos[selected]}
+                alt={`${project.title} photo ${selected + 1} of ${photos.length}`}
+                className="photo-gallery__full"
+              />
+              <button
+                type="button"
+                className="photo-gallery__arrow photo-gallery__arrow--next"
+                onClick={() => step(1)}
+                aria-label="Next photo"
+              >
+                ›
+              </button>
+            </div>
           ) : (
             <div className="photo-gallery__grid">
               {photos.map((photo, index) => (
@@ -36,7 +75,7 @@ export default function PhotoGallery({ project, onClose }) {
                   type="button"
                   key={`${photo}-${index}`}
                   className="photo-gallery__tile"
-                  onClick={() => setSelected(photo)}
+                  onClick={() => setSelected(index)}
                   aria-label={`Enlarge photo ${index + 1}`}
                 >
                   <img src={photo} alt="" loading="lazy" decoding="async" />

@@ -75,6 +75,11 @@ html {
   overflow-x: clip;
 }
 
+/* Sections that slide in from the right would otherwise widen the page on phones */
+main {
+  overflow-x: clip;
+}
+
 body {
   margin: 0;
   background-color: var(--color-background);
@@ -180,51 +185,111 @@ textarea {
   gap: 16px;
 }
 
-.hero-title {
+/* Copy on the left, portrait on the right; stacks with the portrait first below 860px */
+.hero-main {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(40vw, 410px);
+  align-items: center;
+  gap: clamp(40px, 6vw, 88px);
+}
+
+.hero .hero-title {
   max-width: 100%;
   width: 100%;
-  text-align: center;
   font-family: var(--font-sans);
-  font-size: clamp(3rem, 5vw, 3rem);
+  font-size: clamp(2rem, 1.3rem + 3.2vw, 3.5rem);
   font-weight: 700;
+  line-height: 1.05;
   margin: 0;
   color: var(--color-text);
-  overflow-wrap: anywhere;
-}
-
-.hero-title--creative {
-  width: 100vw;
-  max-width: none;
-  overflow-wrap: normal;
-}
-
-.hero-title__creative-text {
-  display: block;
-  white-space: nowrap;
-  font-size: clamp(1rem, 4.2vw, 3.5rem);
-}
-
-@media (max-width: 960px) {
-  .hero-title--creative {
-    width: 100%;
-  }
-
-  .hero-title__creative-text {
-    white-space: normal;
-    font-size: clamp(2rem, 10vw, 2.75rem);
-  }
+  text-wrap: balance;
 }
 
 .hero-content {
-  display: flex; 
+  display: flex;
+  position: relative;
+  z-index: 1;
   flex-direction: column;
-  height: min-content;
+  align-items: flex-start;
+  gap: 20px;
   width: 100%;
-  max-width: 100%;
   min-width: 0;
-  align-items: center;
-  text-align: center;
+  text-align: left;
   color: var(--color-text);
+}
+
+.hero-content p {
+  max-width: 56ch;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.hero-content .hero-cta-row {
+  justify-content: flex-start;
+}
+
+/* Line the toggle's dot up with the headline's left edge */
+.hero-content .live-indicator-holder {
+  margin-left: -7px;
+}
+
+/* Cutout portrait: a soft glow lifts it off the gradient, and the mask fades it out at the bottom */
+.hero-portrait {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+}
+
+.hero-portrait::before {
+  content: "";
+  position: absolute;
+  inset: -14% -22% -4%;
+  z-index: -1;
+  background: radial-gradient(
+    closest-side,
+    rgba(74, 95, 193, 0.5) 0%,
+    rgba(74, 95, 193, 0.22) 50%,
+    transparent 100%
+  );
+}
+
+.hero-portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  mask-image:
+    linear-gradient(to bottom, #000 55%, transparent 97%),
+    linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
+  mask-composite: intersect;
+  /* Trims the last row, where mask rounding can leave a hairline */
+  clip-path: inset(0 0 2%);
+}
+
+@media (max-width: 860px) {
+  .hero-main {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 28px;
+  }
+
+  .hero-portrait {
+    order: -1;
+    width: min(68vw, 280px);
+  }
+
+  .hero-content {
+    align-items: center;
+    text-align: center;
+  }
+
+  .hero-content .hero-cta-row {
+    justify-content: center;
+  }
+
+  .hero-content .live-indicator-holder {
+    margin-left: 0;
+  }
 }
 
 .hero-content h2{
@@ -477,8 +542,8 @@ p {
 }
 
 /* Space above and below the scrolling icon track inside the hero */
-.hero .hero-cta-row + #stack {
-  margin-top: 64px;
+.hero .hero-main + #stack {
+  margin-top: 40px;
   margin-bottom: 24px;
 }
 

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { refreshProjects } from "../../lib/projects.js";
-import { getYouTubeVideoId } from "../../lib/youtube.js";
+import { getVideoEmbed } from "../../lib/video.js";
 import { api } from "./api.js";
 import ProjectForm from "./project-form.jsx";
 
@@ -16,8 +16,8 @@ const CREATIVE_SECTIONS = [
 ];
 
 function thumbnail(project) {
-  const videoId = getYouTubeVideoId(project.data.url || "");
-  if (videoId) return `https://i.ytimg.com/vi/${videoId}/mqdefault.jpg`;
+  const video = getVideoEmbed(project.data.url || "");
+  if (video?.thumbnail) return video.thumbnail;
   return project.data.hero?.image || project.data.images?.[0] || null;
 }
 

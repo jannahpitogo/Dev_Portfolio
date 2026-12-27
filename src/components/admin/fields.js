@@ -1,10 +1,10 @@
-import { getYouTubeVideoId } from "../../lib/youtube.js";
+import { getVideoEmbed } from "../../lib/video.js";
 
 // Form layout per project type. `name` is a dotted path into the project's data.
 // Kinds: text (default), textarea, url, image, images (gallery), tags (comma list), lines (one per line).
 const videoFields = [
   { name: "title", label: "Title", required: true },
-  { name: "url", label: "YouTube URL", kind: "url", required: true, placeholder: "https://youtu.be/..." },
+  { name: "url", label: "Video URL", kind: "url", required: true, placeholder: "YouTube, Vimeo, Facebook, Instagram, TikTok, Loom... link" },
 ];
 
 export const FIELDS = {
@@ -74,11 +74,13 @@ export const slugify = (text) =>
     .slice(0, 80)
     .replace(/-+$/, "");
 
-// Suggested slug while creating. Videos use the YouTube id, since titles can repeat.
+// Suggested slug while creating. Videos use the video id, since titles can repeat.
 export function suggestSlug(section, state) {
   if (section === "shorts" || section === "long") {
-    const id = getYouTubeVideoId(state.url || "");
-    return id ? `${section}-${id.toLowerCase().replace(/_/g, "-")}` : slugify(state.title || "");
+    const video = getVideoEmbed(state.url || "");
+    if (!video?.id) return slugify(state.title || "");
+    const id = video.id.toLowerCase().replace(/_/g, "-");
+    return slugify(video.provider === "youtube" ? `${section}-${id}` : `${section}-${video.provider}-${id}`);
   }
   return slugify(state.title || "");
 }

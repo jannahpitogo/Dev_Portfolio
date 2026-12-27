@@ -1,20 +1,25 @@
 import { useState } from "react";
-import { getYouTubeVideoId } from "../lib/youtube.js";
+import { getVideoEmbed } from "../lib/video.js";
 
-// Shows a thumbnail until clicked. Each YouTube iframe pulls ~1 MB of player JS,
-// so embedding 8 of them up front made the creative view very heavy.
-function LazyYouTube({ videoId, title }) {
+const IFRAME_ALLOW =
+  "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen";
+
+// Direct video files play with the browser's own player. Other providers load in an iframe
+// when the card nears the screen. YouTube shows a thumbnail until clicked: each of its
+// iframes pulls ~1 MB of player JS, so embedding 8 of them up front made the page very heavy.
+function VideoPlayer({ video, title }) {
   const [active, setActive] = useState(false);
 
+  if (video.kind === "file") {
+    return <video src={video.embedUrl} title={title} controls preload="metadata" playsInline />;
+  }
+
+  if (video.provider !== "youtube") {
+    return <iframe src={video.embedUrl} title={title} allow={IFRAME_ALLOW} allowFullScreen loading="lazy" />;
+  }
+
   if (active) {
-    return (
-      <iframe
-        src={`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1`}
-        title={title}
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        allowFullScreen
-      />
-    );
+    return <iframe src={`${video.embedUrl}?autoplay=1`} title={title} allow={IFRAME_ALLOW} allowFullScreen />;
   }
 
   return (
@@ -24,12 +29,7 @@ function LazyYouTube({ videoId, title }) {
       onClick={() => setActive(true)}
       aria-label={`Play video: ${title}`}
     >
-      <img
-        src={`https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`}
-        alt=""
-        loading="lazy"
-        decoding="async"
-      />
+      <img src={video.thumbnail} alt="" loading="lazy" decoding="async" />
       <span className="video-facade__play" aria-hidden="true">▶</span>
     </button>
   );
@@ -37,8 +37,8 @@ function LazyYouTube({ videoId, title }) {
 
 function CreativeVideoCollection({ videos: videoList, title, mediaClass }) {
   const videos = videoList
-    .map((video) => ({ ...video, videoId: getYouTubeVideoId(video.url) }))
-    .filter((video) => video.videoId);
+    .map((video) => ({ ...video, embed: getVideoEmbed(video.url) }))
+    .filter((video) => video.embed);
 
   if (!videos.length) {
     return null;
@@ -58,7 +58,7 @@ function CreativeVideoCollection({ videos: videoList, title, mediaClass }) {
           <article className="creative-card" key={video.slug || `${video.url}-${index}`}>
             <div className="creative-card__index">{String(index + 1).padStart(2, "0")}</div>
             <div className={mediaClass}>
-              <LazyYouTube videoId={video.videoId} title={video.title} />
+              <VideoPlayer video={video.embed} title={video.title} />
             </div>
             <div className="creative-card__footer">
               <h4 className="creative-card__title">{video.title}</h4>

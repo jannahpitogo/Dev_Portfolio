@@ -1,4 +1,4 @@
-import { getYouTubeVideoId } from "../../src/lib/youtube.js";
+import { getVideoEmbed, SUPPORTED_VIDEOS } from "../../src/lib/video.js";
 
 export const SECTIONS = {
   dev: ["main"],
@@ -76,9 +76,9 @@ function image(value, field, { required = false } = {}) {
   return raw;
 }
 
-function youtubeUrl(value, field) {
+function videoUrl(value, field) {
   const raw = httpsUrl(value, field, { required: true });
-  if (!getYouTubeVideoId(raw)) fail(`${field} must be a YouTube video link.`);
+  if (!getVideoEmbed(raw)) fail(`${field} must be a video link (${SUPPORTED_VIDEOS}).`);
   return raw;
 }
 
@@ -127,7 +127,7 @@ const shapes = {
 
   "creative/shorts": (b) => ({
     title: text(b.title, "Title", LIMITS.title, { required: true }),
-    url: youtubeUrl(b.url, "YouTube URL"),
+    url: videoUrl(b.url, "Video URL"),
   }),
 };
 shapes["creative/long"] = shapes["creative/shorts"];

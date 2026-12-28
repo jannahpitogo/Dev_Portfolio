@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { motion } from "motion/react";
-import githubIcon from "/images/github.webp";
 
 export default function Contact() {
   const [status, setStatus] = useState("idle"); // idle | sending | success | error
@@ -92,7 +91,7 @@ export default function Contact() {
             variants={itemVariants}
           >
             <img
-              src="/images/email.png"
+              src="/images/email-line.svg"
               alt="Email icon"
               className="link-logo"
             />
@@ -107,7 +106,7 @@ export default function Contact() {
             variants={itemVariants}
           >
             <img
-              src="images/linkedin.svg"
+              src="/images/linkedin-line.svg"
               alt="LinkedIn icon"
               className="link-logo"
             />
@@ -122,7 +121,7 @@ export default function Contact() {
             variants={itemVariants}
           >
             <img
-              src={githubIcon}
+              src="/images/github-line.svg"
               alt="GitHub icon"
               className="link-logo"
             />

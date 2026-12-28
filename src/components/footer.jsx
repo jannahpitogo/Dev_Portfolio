@@ -32,6 +32,15 @@ export default function Footer() {
           >
             Email
           </a>
+
+          <a
+            href="https://www.instagram.com/jannah_va"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="transition-colors hover:text-white"
+          >
+            Instagram
+          </a>
         </div>
 
       </div>

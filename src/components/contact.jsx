@@ -128,6 +128,21 @@ export default function Contact() {
             />
             <p>jannahpitogo</p>
           </motion.a>
+
+          <motion.a
+            href="https://www.instagram.com/jannah_va"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex contact-link"
+            variants={itemVariants}
+          >
+            <img
+              src="/images/instagram.svg"
+              alt="Instagram icon"
+              className="link-logo"
+            />
+            <p>@jannah_va</p>
+          </motion.a>
         </motion.div>
       </motion.div>
       <motion.form

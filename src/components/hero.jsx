@@ -13,7 +13,7 @@ const heroContent = {
   creative: {
     title: "Administrative & Multimedia Designer",
     intro:
-      "Hi, I'm Jannah! Multimedia Artist specializing in graphic design, 3D modeling, simple 3D animation, video editing, and digital media. Combining creative and technical skills to produce high-quality output.",
+      "Hi, I'm Jannah! An Executive Assistant and Administrative Specialist who keeps busy professionals and teams organized. I handle scheduling, email and client communication, and day-to-day operations, with the design and tech skills to take care of the extras too.",
     Stack: Creative,
   },
 };

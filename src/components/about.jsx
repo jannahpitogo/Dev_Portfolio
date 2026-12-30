@@ -15,7 +15,7 @@ export default function About({activeCategory}) {
 
        <div className="about-img-wrap">
         <motion.img
-        className="about-img filter"
+        className="about-img"
         src={jannah}
         alt="Jannah Pitogo"
         width="800"
@@ -87,7 +87,7 @@ export default function About({activeCategory}) {
 
       <div className="about-img-wrap">
         <motion.img
-          className="about-img filter"
+          className="about-img"
           src={jannah}
           alt="Jannah Pitogo"
           width="800"

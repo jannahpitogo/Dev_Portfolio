@@ -580,6 +580,11 @@ p {
   padding: 0 0 80px;
 }
 
+/* Space between the hero's tools track and the dev projects heading */
+#work:not(.work--creative) {
+  padding-top: 48px;
+}
+
 #work.work--creative {
   width: min(100% - (var(--content-gutter) * 2), var(--content-width));
   gap: 18px;

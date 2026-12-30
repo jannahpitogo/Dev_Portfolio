@@ -248,8 +248,8 @@ textarea {
   z-index: -1;
   background: radial-gradient(
     closest-side,
-    rgba(74, 95, 193, 0.5) 0%,
-    rgba(74, 95, 193, 0.22) 50%,
+    rgba(196, 206, 220, 0.38) 0%,
+    rgba(196, 206, 220, 0.16) 50%,
     transparent 100%
   );
 }
@@ -260,7 +260,7 @@ textarea {
   height: auto;
   mask-image:
     linear-gradient(to bottom, #000 55%, transparent 97%),
-    linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
+    linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
   mask-composite: intersect;
   /* Trims the last row, where mask rounding can leave a hairline */
   clip-path: inset(0 0 2%);
@@ -401,11 +401,6 @@ textarea {
   }
 }
 
-.filter {
-  -webkit-filter: grayscale(80%);
-  filter: grayscale(80%);
-}
-
 .about {
   width: min(100% - (var(--content-gutter) * 2), var(--content-width));
   margin: 0 auto;
@@ -432,6 +427,7 @@ textarea {
   height: 100%;
   margin: 0;
   object-fit: cover;
+  object-position: top;
 }
 
 .about-content {

@@ -1796,6 +1796,11 @@ footer a:hover{
   scroll-margin-top: 90px;
 }
 
+/* Sit closer to the section above than the other sections do */
+.experiences.admin-skills {
+  padding-top: 20px;
+}
+
 .admin-skills__grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));

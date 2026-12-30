@@ -52,8 +52,8 @@ export default function Home() {
       <Hero activeCategory={activeCategory} setActiveCategory={setActiveCategory} />
       <AdminSkills activeCategory={activeCategory} />
       <Work activeCategory={activeCategory} />
-      <Experiences activeCategory={activeCategory}></Experiences>
       <About activeCategory={activeCategory} />
+      <Experiences activeCategory={activeCategory}></Experiences>
       <Contact />
     </main>
   );

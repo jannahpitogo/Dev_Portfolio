@@ -10,6 +10,7 @@ import reactIcon from "../assets/icons/tech/react.webp";
 import tailwindIcon from "../assets/icons/tech/tailwindcss.png";
 import framerIcon from "../assets/icons/creative/framer.webp";
 import { motion } from "motion/react";
+import ToolMarquee from "./tool-marquee.jsx";
 
 
 import blenderIcon from "../assets/icons/creative/blender.webp";
@@ -35,16 +36,17 @@ const techIcons = [
   { src: framerIcon, alt: "Framer", label: "Framer", height: "50", width: "50"},
 ];
 
-const creativeIcons = [
-  { src: blenderIcon, alt: "Blender", label: "Blender", height: "50", width: "50"},
-  { src: canvaIcon, alt: "Canva", label: "Canva", height: "30", width: "50"},
-  { src: capcutIcon, alt: "Capcut", label: "Capcut", height: "50", width: "50"},
-  { src: davinciIcon, alt: "Davinci", label: "Davinci", height: "50", width: "50"},
-  { src: figmaIcon, alt: "Figma", label: "Figma", height: "50", width: "50"},
-  { src: lightroomIcon, alt: "Lightroom", label: "Lightroom", height: "50", width: "50"},
-  { src: photoshopIcon, alt: "Photoshop", label: "Photoshop", height: "50", width: "50"},
-  { src: premiereIcon, alt: "Premiere", label: "Premiere", height: "50", width: "50"},
-]
+const creativeTools = [
+  { icon: blenderIcon, label: "Blender" },
+  { icon: canvaIcon, label: "Canva" },
+  { icon: capcutIcon, label: "Capcut" },
+  { icon: davinciIcon, label: "Davinci" },
+  { icon: figmaIcon, label: "Figma" },
+  { icon: lightroomIcon, label: "Lightroom" },
+  { icon: photoshopIcon, label: "Photoshop" },
+  { icon: premiereIcon, label: "Premiere" },
+];
+
 export function Tech() {
   return (
   <div id="stack">
@@ -69,25 +71,6 @@ export function Tech() {
   </div>
 )}
 
-export function Creative() {
-  return (
-  <div id="stack">
-    <motion.div 
-    className="stack-icons"
-    animate={{x: ["0", "-40%"]}}
-    transition={{
-      duration: 30,
-      repeat: Infinity, 
-      ease: "linear",
-    }}>
-
-      {[...creativeIcons, ...creativeIcons, ...creativeIcons, ...creativeIcons].map((project, index) => (
-        <div className="tech-icon-container" key={`${project.label}-${index}`}>
-          <img className="stack-icon" src={project.src} alt={project.alt} decoding="async" />
-          <p>{project.label}</p>
-        </div>
-      ))}
-
-    </motion.div>
-  </div>
-)}
+export function CreativeTools() {
+  return <ToolMarquee tools={creativeTools} label="Design and editing tools" />;
+}

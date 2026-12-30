@@ -114,29 +114,30 @@ export default function About({activeCategory}) {
         }}>
 
         <p>
-          Hi! I'm Jannah, a Multimedia Designer based in Barcelona.
+          Hi! I'm Jannah, an Administrative Specialist and Multimedia Designer based in Barcelona.
         </p>
 
         <p>
-         My background sits at the intersection of creativity and technology, with experience 
-         across graphic design, video editing, digital content, and interactive media. 
-         I partially studied Entertainment and Multimedia Computing, where I worked and 
-         explored different aspects of digital and interactive design.
+          I help businesses stay organized and look professional. My administrative experience covers
+          appointment scheduling, client communication, follow-ups, and email coordination. I've
+          managed administrative operations at a dental clinic and, as a virtual assistant, supported
+          real estate clients with both their day-to-day tasks and their real estate work.
         </p>
 
         <p>
-         Since then, I’ve worked across different creative and digital roles, including graphic 
-         design, video editing, social media management, real estate support, and virtual assistance. 
-         These experiences helped me develop a versatile approach to creating visual content, 
-         while also teaching me how to design with purpose and adapt to different audiences and projects.
+          Alongside this, I bring a creative background in graphic design, video editing, social media
+          management, digital content, and interactive media. I partially studied Entertainment and
+          Multimedia Computing, where I explored different aspects of digital and interactive design,
+          and I've learned to design with purpose and adapt to different audiences and projects.
         </p>
 
         <p>
-          I later expanded my skills into web development, which gave me a deeper understanding 
-          of how design and technology can work together. Today, I've been combining creative
-          and technology in my campaigns depending on the businesses I'm helping.
+          I later expanded my skills into web development, which gave me a deeper understanding of how
+          design and technology can work together. Today, I combine administrative, creative, and
+          technical skills to support each business I help, from keeping its daily operations running
+          smoothly to creating its visual content.
         </p>
-        
+
       </motion.span>
       </div>
       )}

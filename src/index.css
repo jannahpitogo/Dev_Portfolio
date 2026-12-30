@@ -111,7 +111,9 @@ textarea {
 
 .live-indicator-holder {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: 14px;
 }
 
@@ -576,6 +578,11 @@ p {
   text-align: center;
   gap: 40px;
   padding: 0 0 80px;
+}
+
+/* Space between the hero's tools track and the dev projects heading */
+#work:not(.work--creative) {
+  padding-top: 48px;
 }
 
 #work.work--creative {
@@ -1787,6 +1794,99 @@ footer a:hover{
     font-size: 2.15rem;
   }
 
+}
+
+/* Administrative skills (shares the .experiences heading styles) */
+#skills {
+  scroll-margin-top: 90px;
+}
+
+/* Sit closer to the section above than the other sections do */
+.experiences.admin-skills {
+  padding-top: 20px;
+}
+
+.admin-skills__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 16px;
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+}
+
+.admin-skills__card {
+  padding: 20px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--card-background);
+}
+
+.dark .admin-skills__card {
+  border-color: rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.admin-skills__card h3 {
+  margin: 0 0 6px;
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 1.1rem;
+  line-height: 1.2;
+}
+
+.admin-skills__card p {
+  margin: 0;
+  color: var(--color-muted-foreground);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.tool-marquee {
+  width: 100%;
+  margin-top: 40px;
+  overflow: hidden;
+}
+
+.tool-marquee__track,
+.tool-marquee__set {
+  display: flex;
+  width: max-content;
+}
+
+.tool-marquee__set {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Fixed width with no gap keeps every copy the same length, so the loop is seamless */
+.tool-marquee__item {
+  width: 126px;
+  padding: 0 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.tool-marquee__item img {
+  width: 50px;
+  height: 50px;
+}
+
+/* White tile keeps dark logos such as Notion visible in dark mode */
+.tool-marquee--tiles .tool-marquee__item img {
+  padding: 9px;
+  border-radius: 10px;
+  background: #ffffff;
 }
 
 .gitlogo {

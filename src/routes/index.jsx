@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import About from "../components/about.jsx";
 import Hero from "../components/hero.jsx";
+import AdminSkills from "../components/admin-skills.jsx";
 import Work from "../components/work.jsx";
 import Contact from "../components/contact.jsx";
 import { Experiences } from "../components/experiences.jsx";
@@ -49,9 +50,10 @@ export default function Home() {
   return (
     <main>
       <Hero activeCategory={activeCategory} setActiveCategory={setActiveCategory} />
+      <AdminSkills activeCategory={activeCategory} />
       <Work activeCategory={activeCategory} />
-      <Experiences activeCategory={activeCategory}></Experiences>
       <About activeCategory={activeCategory} />
+      <Experiences activeCategory={activeCategory}></Experiences>
       <Contact />
     </main>
   );

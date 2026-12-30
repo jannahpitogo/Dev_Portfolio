@@ -3,6 +3,7 @@ import { motion } from "motion/react";
 import { useState } from "react";
 import { useProjects } from "../lib/projects.js";
 import { CreativeLongForm, CreativeShorts } from "./video.jsx";
+import { CreativeTools } from "./techstack.jsx";
 import PhotoGallery from "./gallery.jsx";
 
 
@@ -108,6 +109,7 @@ export default function Work({ activeCategory }) {
           </motion.div>
           <CreativeShorts videos={creative.shorts} />
           <CreativeLongForm videos={creative.long} />
+          <CreativeTools />
         </div>
         {galleryProject ? (
           <PhotoGallery

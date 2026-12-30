@@ -1,4 +1,13 @@
 import { motion } from "motion/react";
+import microsoftIcon from "../assets/icons/tools/microsoft.svg";
+import googleWorkspaceIcon from "../assets/icons/tools/googleworkspace.svg";
+import slackIcon from "../assets/icons/tools/slack.svg";
+import metaBusinessIcon from "../assets/icons/tools/metabusiness.svg";
+import zoomIcon from "../assets/icons/tools/zoom.svg";
+import googleMeetIcon from "../assets/icons/tools/googlemeet.svg";
+import notionIcon from "../assets/icons/tools/notion.svg";
+import clickupIcon from "../assets/icons/tools/clickup.svg";
+import adobeIcon from "../assets/icons/tools/adobecc.svg";
 
 const skills = [
   {
@@ -28,16 +37,19 @@ const skills = [
 ];
 
 const tools = [
-  "Google Workspace",
-  "Microsoft Excel",
-  "Notion",
-  "ClickUp",
-  "Calendly",
-  "YouCanBook.Me",
-  "Meta Business Suite",
-  "Zapier",
-  "Make",
+  { icon: microsoftIcon, label: "Microsoft Workspace" },
+  { icon: googleWorkspaceIcon, label: "Google Workspace" },
+  { icon: slackIcon, label: "Slack" },
+  { icon: metaBusinessIcon, label: "Meta Business Suite" },
+  { icon: zoomIcon, label: "Zoom" },
+  { icon: googleMeetIcon, label: "Google Meet" },
+  { icon: notionIcon, label: "Notion" },
+  { icon: clickupIcon, label: "ClickUp" },
+  { icon: adobeIcon, label: "Adobe CC" },
 ];
+
+// Four copies, moved by half the track, so the loop restarts without a visible jump
+const trackCopies = [0, 1, 2, 3];
 
 const reveal = {
   initial: { opacity: 0, y: 80 },
@@ -69,11 +81,26 @@ export default function AdminSkills({ activeCategory }) {
             </li>
           ))}
         </ul>
-
-        <div className="experience-tools" role="group" aria-label="Administrative tools">
-          {tools.map((tool) => <span key={tool}>{tool}</span>)}
-        </div>
       </motion.div>
+
+      <div className="admin-tools">
+        <motion.div
+          className="admin-tools__track"
+          animate={{ x: ["0%", "-50%"] }}
+          transition={{ duration: 60, repeat: Infinity, ease: "linear" }}
+        >
+          {trackCopies.map((copy) => (
+            <ul className="admin-tools__set" key={copy} aria-label="Administrative tools" aria-hidden={copy > 0}>
+              {tools.map((tool) => (
+                <li className="admin-tools__item" key={tool.label}>
+                  <img src={tool.icon} alt="" width="50" height="50" decoding="async" />
+                  <span>{tool.label}</span>
+                </li>
+              ))}
+            </ul>
+          ))}
+        </motion.div>
+      </div>
     </section>
   );
 }

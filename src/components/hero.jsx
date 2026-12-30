@@ -1,26 +1,24 @@
 import { Link } from "@tanstack/react-router";
 import { motion } from "motion/react";
 import jannah from "../assets/jannah-cutout.webp";
-import { Tech, Creative } from "./techstack";
+import { Tech } from "./techstack";
 
 const heroContent = {
   dev: {
     title: "Web Developer & Automation Specialist",
     intro:
       "Hi, I'm Jannah! A Web Developer and Automation Specialist who loves combining creativity and technology to build solutions. I am passionate about making web applications, automating tasks, and learning new ways to make things work better.",
-    Stack: Tech,
   },
   creative: {
     title: "Administrative & Multimedia Designer",
     intro:
       "Hi, I'm Jannah! An Executive Assistant and Administrative Specialist who keeps busy professionals and teams organized. I handle scheduling, email and client communication, and day-to-day operations, with the design and tech skills to take care of the extras too.",
-    Stack: Creative,
   },
 };
 
 export default function Hero({ setActiveCategory, activeCategory }) {
   const category = activeCategory === "dev" ? "dev" : "creative";
-  const { title, intro, Stack } = heroContent[category];
+  const { title, intro } = heroContent[category];
 
   return (
     <section className="hero">
@@ -90,7 +88,7 @@ export default function Hero({ setActiveCategory, activeCategory }) {
         </div>
       </div>
 
-      <Stack />
+      {category === "dev" ? <Tech /> : null}
     </section>
   );
 }

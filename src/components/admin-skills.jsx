@@ -1,4 +1,5 @@
 import { motion } from "motion/react";
+import ToolMarquee from "./tool-marquee.jsx";
 import microsoftIcon from "../assets/icons/tools/microsoft.svg";
 import googleWorkspaceIcon from "../assets/icons/tools/googleworkspace.svg";
 import slackIcon from "../assets/icons/tools/slack.svg";
@@ -48,9 +49,6 @@ const tools = [
   { icon: adobeIcon, label: "Adobe CC" },
 ];
 
-// Four copies, moved by half the track, so the loop restarts without a visible jump
-const trackCopies = [0, 1, 2, 3];
-
 const reveal = {
   initial: { opacity: 0, y: 80 },
   whileInView: { opacity: 1, y: 0 },
@@ -83,24 +81,7 @@ export default function AdminSkills({ activeCategory }) {
         </ul>
       </motion.div>
 
-      <div className="admin-tools">
-        <motion.div
-          className="admin-tools__track"
-          animate={{ x: ["0%", "-50%"] }}
-          transition={{ duration: 60, repeat: Infinity, ease: "linear" }}
-        >
-          {trackCopies.map((copy) => (
-            <ul className="admin-tools__set" key={copy} aria-label="Administrative tools" aria-hidden={copy > 0}>
-              {tools.map((tool) => (
-                <li className="admin-tools__item" key={tool.label}>
-                  <img src={tool.icon} alt="" width="50" height="50" decoding="async" />
-                  <span>{tool.label}</span>
-                </li>
-              ))}
-            </ul>
-          ))}
-        </motion.div>
-      </div>
+      <ToolMarquee tools={tools} label="Administrative tools" tiles />
     </section>
   );
 }

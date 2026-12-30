@@ -1833,25 +1833,26 @@ footer a:hover{
   line-height: 1.45;
 }
 
-.admin-tools {
+.tool-marquee {
+  width: 100%;
   margin-top: 40px;
   overflow: hidden;
 }
 
-.admin-tools__track,
-.admin-tools__set {
+.tool-marquee__track,
+.tool-marquee__set {
   display: flex;
   width: max-content;
 }
 
-.admin-tools__set {
+.tool-marquee__set {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 /* Fixed width with no gap keeps every copy the same length, so the loop is seamless */
-.admin-tools__item {
+.tool-marquee__item {
   width: 126px;
   padding: 0 8px;
   display: flex;
@@ -1866,10 +1867,13 @@ footer a:hover{
   text-align: center;
 }
 
-/* White tile keeps dark logos such as Notion visible in dark mode */
-.admin-tools__item img {
+.tool-marquee__item img {
   width: 50px;
   height: 50px;
+}
+
+/* White tile keeps dark logos such as Notion visible in dark mode */
+.tool-marquee--tiles .tool-marquee__item img {
   padding: 9px;
   border-radius: 10px;
   background: #ffffff;

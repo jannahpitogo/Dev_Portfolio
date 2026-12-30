@@ -1791,6 +1791,48 @@ footer a:hover{
 
 }
 
+/* Administrative skills (shares the .experiences heading styles) */
+#skills {
+  scroll-margin-top: 90px;
+}
+
+.admin-skills__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 16px;
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+}
+
+.admin-skills__card {
+  padding: 20px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--card-background);
+}
+
+.dark .admin-skills__card {
+  border-color: rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.admin-skills__card h3 {
+  margin: 0 0 6px;
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 1.1rem;
+  line-height: 1.2;
+}
+
+.admin-skills__card p {
+  margin: 0;
+  color: var(--color-muted-foreground);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
 .gitlogo {
   height: 20px;
   width: 20px;

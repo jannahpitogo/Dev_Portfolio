@@ -47,7 +47,7 @@ export default function Hero({ setActiveCategory, activeCategory }) {
                 to="/?category=creative"
                 onClick={() => setActiveCategory("creative")}
               >
-                CREATIVE
+                ADMINISTRATIVE &amp; CREATIVE
               </Link>
             </span>
           </div>
